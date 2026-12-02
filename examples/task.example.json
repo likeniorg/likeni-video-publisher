@@ -1,0 +1,15 @@
+{
+  "video_file": "C:/Videos/example.mp4",
+  "title": "示例：一段完整的日常趣事",
+  "description": "这是虚构文案。实际使用时填写本条视频的专属简介。",
+  "topics": [
+    "日常记录"
+  ],
+  "platforms": [
+    "baijiahao",
+    "kuaishou"
+  ],
+  "ai_generated": true,
+  "show_location": false,
+  "publish_mode": "immediate"
+}

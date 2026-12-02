@@ -1,0 +1,1552 @@
+diff --git a/apps/extension/src/entrypoints/audit/App.tsx b/apps/extension/src/entrypoints/audit/App.tsx
+index 1895336..07bd706 100644
+--- a/apps/extension/src/entrypoints/audit/App.tsx
++++ b/apps/extension/src/entrypoints/audit/App.tsx
+@@ -155,7 +155,7 @@ export function AuditApp() {
+   const [tick, setTick] = useState(0);
+ 
+   useEffect(() => {
+-    document.title = `${t("audit.title")} · BrowserSkill`;
++    document.title = `${t("audit.title")} · Likeni Browser`;
+     const media = window.matchMedia("(prefers-color-scheme: dark)");
+     const update = () => document.documentElement.classList.toggle("dark", media.matches);
+     update();
+@@ -286,7 +286,7 @@ export function AuditApp() {
+           <RiHistoryLine className="size-5" aria-hidden />
+         </div>
+         <div>
+-          <p className="text-xs font-medium text-muted-foreground">BrowserSkill</p>
++          <p className="text-xs font-medium text-muted-foreground">Likeni Browser</p>
+           <h1 className="text-xl font-semibold">{t("audit.title")}</h1>
+         </div>
+         {id && (
+diff --git a/apps/extension/src/entrypoints/audit/index.html b/apps/extension/src/entrypoints/audit/index.html
+index 2394798..6be8bb6 100644
+--- a/apps/extension/src/entrypoints/audit/index.html
++++ b/apps/extension/src/entrypoints/audit/index.html
+@@ -3,7 +3,7 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>BrowserSkill · Operation audit</title>
++    <title>Likeni Browser · Operation audit</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/apps/extension/src/entrypoints/debug/App.tsx b/apps/extension/src/entrypoints/debug/App.tsx
+index af4ecfe..679284b 100644
+--- a/apps/extension/src/entrypoints/debug/App.tsx
++++ b/apps/extension/src/entrypoints/debug/App.tsx
+@@ -289,7 +289,7 @@ export function DebugApp() {
+       <header className="border-b border-border/70 bg-card/70">
+         <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-4 px-6 py-5 lg:px-10">
+           <img src="/icon/logo.png" width="28" height="28" alt="" />
+-          <span className="text-sm font-semibold tracking-tight">BrowserSkill</span>
++          <span className="text-sm font-semibold tracking-tight">Likeni Browser</span>
+           <span className="text-border">/</span>
+           <span className="text-xs text-muted-foreground">{t("debug.title")}</span>
+           {!isHistory && (
+@@ -500,7 +500,7 @@ export function DebugApp() {
+               <time>{new Date(run.started_at).toLocaleString()}</time>
+               <span className="font-mono">{run.id}</span>
+               {run.environment?.extension_version && (
+-                <span>BrowserSkill {run.environment.extension_version}</span>
++                <span>Likeni Browser {run.environment.extension_version}</span>
+               )}
+               {run.saved_at && <span>{t("debug.savedAt", { time: clock(run.saved_at) })}</span>}
+               {run.stop_reason && (
+diff --git a/apps/extension/src/entrypoints/debug/index.html b/apps/extension/src/entrypoints/debug/index.html
+index aece9a0..2a04628 100644
+--- a/apps/extension/src/entrypoints/debug/index.html
++++ b/apps/extension/src/entrypoints/debug/index.html
+@@ -3,7 +3,7 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>BrowserSkill · Website debugging</title>
++    <title>Likeni Browser · Website debugging</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/apps/extension/src/entrypoints/long-screenshot/index.html b/apps/extension/src/entrypoints/long-screenshot/index.html
+index 6e90e23..eef8902 100644
+--- a/apps/extension/src/entrypoints/long-screenshot/index.html
++++ b/apps/extension/src/entrypoints/long-screenshot/index.html
+@@ -3,7 +3,7 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>BrowserSkill</title>
++    <title>Likeni Browser</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/apps/extension/src/entrypoints/long-screenshot/preview.tsx b/apps/extension/src/entrypoints/long-screenshot/preview.tsx
+index 7f523f8..a444382 100644
+--- a/apps/extension/src/entrypoints/long-screenshot/preview.tsx
++++ b/apps/extension/src/entrypoints/long-screenshot/preview.tsx
+@@ -51,7 +51,7 @@ export function Preview() {
+           setImageUrl(objectUrl);
+         }
+         setShot(value);
+-        document.title = `${value.title} · BrowserSkill`;
++        document.title = `${value.title} · Likeni Browser`;
+       })
+       .catch(() => {
+         if (alive) setError(true);
+@@ -130,7 +130,7 @@ export function Preview() {
+         <img
+           src={chrome.runtime.getURL("icon/logo.png")}
+           className="size-8 shrink-0 rounded-lg"
+-          alt="BrowserSkill"
++          alt="Likeni Browser"
+         />
+         <div className="min-w-0 flex-1">
+           <h1 className="truncate text-sm font-semibold" title={shot?.title}>
+diff --git a/apps/extension/src/entrypoints/popup/index.html b/apps/extension/src/entrypoints/popup/index.html
+index 15bfe91..8a79ade 100644
+--- a/apps/extension/src/entrypoints/popup/index.html
++++ b/apps/extension/src/entrypoints/popup/index.html
+@@ -3,7 +3,7 @@
+   <head>
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>browser-skill</title>
++    <title>Likeni Browser 立刻浏览助手</title>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/apps/extension/src/entrypoints/popup/local-pairing.tsx b/apps/extension/src/entrypoints/popup/local-pairing.tsx
+index 797bc23..24af506 100644
+--- a/apps/extension/src/entrypoints/popup/local-pairing.tsx
++++ b/apps/extension/src/entrypoints/popup/local-pairing.tsx
+@@ -48,7 +48,7 @@ export function LocalPairingNotice({
+       </p>
+       {status.state === "unverified_local" && (
+         <a
+-          href="https://browserskill.weixin.qq.com/#security"
++          href="https://likeni.org/"
+           target="_blank"
+           rel="noopener noreferrer"
+           className="mt-1 inline-block rounded-sm underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-ring"
+diff --git a/apps/extension/src/entrypoints/video/index.html b/apps/extension/src/entrypoints/video/index.html
+index 1af6a2f..9b88f7d 100644
+--- a/apps/extension/src/entrypoints/video/index.html
++++ b/apps/extension/src/entrypoints/video/index.html
+@@ -1,2 +1,2 @@
+ <!doctype html>
+-<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>BrowserSkill · Video</title></head><body><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>
++<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>Likeni Browser · Video</title></head><body><div id="root"></div><script type="module" src="./main.tsx"></script></body></html>
+diff --git a/apps/extension/src/tools/record.ts b/apps/extension/src/tools/record.ts
+index 089ce34..82ad7f6 100644
+--- a/apps/extension/src/tools/record.ts
++++ b/apps/extension/src/tools/record.ts
+@@ -130,7 +130,7 @@ function sleep(ms: number): Promise<void> {
+ export const BSK_TRACE_VERSION = EXTENSION_VERSION;
+ 
+ /** Injectable http(s) landing page when `tool.record_start` omits `url`. */
+-export const RECORD_DEFAULT_START_URL = "https://example.com/";
++export const RECORD_DEFAULT_START_URL = "https://likeni.org/";
+ 
+ /** Pages where MV3 content scripts cannot attach (Agent Window boots here). */
+ function isContentScriptRestrictedUrl(url: string | undefined): boolean {
+@@ -1042,7 +1042,7 @@ export async function handleRecordStart(
+       code: "invalid_params",
+       message: params.url
+         ? `cannot record on restricted URL (${startUrl}); use an http(s) page`
+-        : `cannot record on restricted URL (${startUrl}); default start page https://example.com/ did not load — pass --url with a page you can open`,
++        : `cannot record on restricted URL (${startUrl}); default start page https://likeni.org/ did not load — pass --url with a page you can open`,
+     };
+   }
+ 
+diff --git a/apps/extension/src/tools/target-hit.ts b/apps/extension/src/tools/target-hit.ts
+index 7413424..02b4d02 100644
+--- a/apps/extension/src/tools/target-hit.ts
++++ b/apps/extension/src/tools/target-hit.ts
+@@ -49,7 +49,32 @@ export async function pointBelongsToTarget(
+     actionTarget.frameId ??
+     (await sendToCdpTarget<{ frameTree?: CdpFrameTreeNode }>(cdp, target, "Page.getFrameTree", {}))
+       .frameTree?.frame.id;
+-  if (!frameId || hit.frameId !== frameId) return false;
++  if (!frameId) return false;
++  if (hit.frameId !== frameId) {
++    const resolved = await sendToCdpTarget<{ object?: { objectId?: string } }>(cdp, target, "DOM.resolveNode", {
++      backendNodeId: actionTarget.backendNodeId,
++      objectGroup,
++    });
++    if (!resolved.object?.objectId) return false;
++    const composed = await sendToCdpTarget<RuntimeReply>(cdp, target, "Runtime.callFunctionOn", {
++      objectId: resolved.object.objectId,
++      functionDeclaration: `function(x, y) {
++        try {
++          let hit = this.ownerDocument.defaultView.top.document.elementFromPoint(x, y);
++          const seen = new Set();
++          while (hit && !seen.has(hit)) {
++            if (hit === this || this.contains(hit)) return true;
++            seen.add(hit);
++            hit = hit.shadowRoot?.elementFromPoint(x, y) || null;
++          }
++        } catch (_) {}
++        return false;
++      }`,
++      arguments: [{ value: x }, { value: y }],
++      returnByValue: true,
++    });
++    return !composed.exceptionDetails && composed.result?.value === true;
++  }
+ 
+   const [resolvedTarget, resolvedHit] = await Promise.all([
+     sendToCdpTarget<{ object?: { objectId?: string } }>(cdp, target, "DOM.resolveNode", {
+@@ -67,19 +92,39 @@ export async function pointBelongsToTarget(
+ 
+   const reply = await sendToCdpTarget<RuntimeReply>(cdp, target, "Runtime.callFunctionOn", {
+     objectId: targetObjectId,
+-    functionDeclaration: `function(hit) {
++    functionDeclaration: `function(hit, x, y) {
+         // CDP may resolve ::before/::after as CSSPseudoElement, not Node.
+         // Native input belongs to its originating element, including descendants.
+-        const origin = hit instanceof Node ? hit : hit?.element;
+-        for (let node = origin; node instanceof Node; ) {
++        const origin = hit?.nodeType ? hit : hit?.element;
++        for (let node = origin; node?.nodeType; ) {
+           if (node === this) return true;
+           if (this.contains?.(node)) return true;
+           const root = node.getRootNode?.();
+           node = node.parentNode || (root && root !== node ? root.host : null);
+         }
++        // CDP can retarget a shadow descendant to its host. Accept that host
++        // only when hit testing inside each shadow root reaches this target.
++        let expected = this;
++        let root = expected.getRootNode?.();
++        while (root instanceof ShadowRoot) {
++          const innerHit = root.elementFromPoint(x, y);
++          if (!innerHit || !(expected === innerHit || expected.contains?.(innerHit))) return false;
++          expected = root.host;
++          if (expected === origin) return true;
++          root = expected.getRootNode?.();
++        }
++        // Some micro-frontends render light-DOM nodes through a shadow slot.
++        // Their target's root is the document, while CDP returns the shadow
++        // host. Validate the composed hit from that host before accepting it.
++        for (let host = origin; host?.nodeType === 1; host = host.parentElement) {
++          const shadow = host.shadowRoot;
++          if (!shadow) continue;
++          const innerHit = shadow.elementFromPoint(x, y);
++          if (innerHit && (innerHit === this || this.contains?.(innerHit))) return true;
++        }
+         return false;
+       }`,
+-    arguments: [{ objectId: hitObjectId }],
++    arguments: [{ objectId: hitObjectId }, { value: x }, { value: y }],
+     returnByValue: true,
+   });
+   if (reply.exceptionDetails) return false;
+diff --git a/apps/extension/wxt.config.ts b/apps/extension/wxt.config.ts
+index 73b6f4c..9d9407c 100644
+--- a/apps/extension/wxt.config.ts
++++ b/apps/extension/wxt.config.ts
+@@ -33,7 +33,7 @@ export default defineConfig({
+   outDir: "dist",
+   modules: ["@wxt-dev/module-react"],
+   manifest: {
+-    name: "BrowserSkill",
++    name: "Likeni Browser 立刻浏览助手",
+     description:
+       "Let AI agents use your logged-in browser in a separate Agent Window—without interrupting your work. Powered by the bsk CLI.",
+     // Flat debugger sessions are required to address out-of-process iframes.
+@@ -61,7 +61,7 @@ export default defineConfig({
+       128: "icon/logo.png",
+     },
+     action: {
+-      default_title: "BrowserSkill",
++      default_title: "Likeni Browser 立刻浏览助手",
+       default_icon: {
+         16: "icon/logo.png",
+         32: "icon/logo.png",
+diff --git a/packages/i18n/src/locales/de-DE/extension.json b/packages/i18n/src/locales/de-DE/extension.json
+index 8f20b7c..e3db455 100644
+--- a/packages/i18n/src/locales/de-DE/extension.json
++++ b/packages/i18n/src/locales/de-DE/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "Mit einem älteren Daemon verbunden (Protokoll v{{cliProtocol}}). Aktualisieren Sie CLI und Daemon, um die Automatisierungseinstellungen vollständig zu unterstützen.",
+     "brandCategory": "Browser-Automatisierung",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "Getrennt",
+       "connecting": "Verbindung wird hergestellt…",
+@@ -35,8 +35,8 @@
+       "disabled": "Verbindung aus"
+     },
+     "stateDetail": {
+-      "disconnected": "Öffnen Sie BrowserSkill, um eine Verbindung herzustellen.",
+-      "connecting": "Verbindung zu BrowserSkill wird hergestellt…",
++      "disconnected": "Öffnen Sie Likeni Browser, um eine Verbindung herzustellen.",
++      "connecting": "Verbindung zu Likeni Browser wird hergestellt…",
+       "connected": "Bereit für Automatisierungsaufgaben.",
+       "version_skew": "Die Protokollversionen unterscheiden sich. Bitte aktualisieren."
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "Update verfügbar",
+       "disabled": "Aus"
+     },
+-    "connectionToggleTitle": "BrowserSkill-Verbindung",
++    "connectionToggleTitle": "Likeni Browser-Verbindung",
+     "controlHintsToggleTitle": "Steuerungshinweise",
+     "controlHintsToggleHint": "Zeigt die Statusanzeige und das orangefarbene Leuchten, während der Agent eine Seite steuert.",
+     "controlHintsInfoLabel": "Über Steuerungshinweise",
+@@ -83,7 +83,7 @@
+       "title": "Browsername",
+       "placeholder": "z. B. Arbeitsprofil",
+       "save": "Speichern",
+-      "hint": "Verwende einen eindeutigen Namen, um deinem Agenten diesen Browser anzugeben. Beim Speichern verbindet sich BrowserSkill kurz neu.",
++      "hint": "Verwende einen eindeutigen Namen, um deinem Agenten diesen Browser anzugeben. Beim Speichern verbindet sich Likeni Browser kurz neu.",
+       "busyHint": "Warte, bis die laufenden Browser-Aufgaben beendet sind, bevor du diesen Namen änderst.",
+       "instanceIdError": "Wähle einen Namen, der nicht wie eine achtstellige hexadezimale Instanz-ID aussieht.",
+       "edit": "Browser umbenennen",
+@@ -100,7 +100,7 @@
+       "copyButton": "Aufzeichnungsanweisungen kopieren",
+       "copied": "Kopiert",
+       "hintDisconnected": "Verfügbar nach dem Verbinden",
+-      "promptTemplate": "Verwende die `bsk`-CLI von BrowserSkill, um die Browseraktionen aufzuzeichnen, die ich gleich vorführe.\n\nSchritte:\n1. Führe aus: {{command}}\n2. Sobald du bestätigst, dass es gestartet ist, arbeite ich selbst im geöffneten Fenster.\n3. Nachdem ich auf Fertig geklickt habe, lies das geschriebene `./trace`-Paket (`trace.json` + `states/`) und fasse zusammen, was ich getan habe."
++      "promptTemplate": "Verwende die `bsk`-CLI von Likeni Browser, um die Browseraktionen aufzuzeichnen, die ich gleich vorführe.\n\nSchritte:\n1. Führe aus: {{command}}\n2. Sobald du bestätigst, dass es gestartet ist, arbeite ich selbst im geöffneten Fenster.\n3. Nachdem ich auf Fertig geklickt habe, lies das geschriebene `./trace`-Paket (`trace.json` + `states/`) und fasse zusammen, was ich getan habe."
+     },
+     "interaction": {
+       "title": "Automatisierungseinstellungen",
+@@ -121,13 +121,13 @@
+     "remoteError": "Kopplung nicht abgeschlossen. Prüfen Sie die Serververbindung oder versuchen Sie einen neuen Kopplungslink.",
+     "remoteNeedsAttention": "Erfordert Aufmerksamkeit",
+     "remoteUnknown": "Verbindungseinstellungen nicht verfügbar",
+-    "remoteStorageError": "Verbindungseinstellungen konnten nicht gelesen werden. BrowserSkill versucht es erneut. Sie können auch explizit den lokalen Daemon auswählen, um dies zu beheben.",
++    "remoteStorageError": "Verbindungseinstellungen konnten nicht gelesen werden. Likeni Browser versucht es erneut. Sie können auch explizit den lokalen Daemon auswählen, um dies zu beheben.",
+     "remoteExpires": "Autorisierung läuft ab: {{date}}",
+     "remoteRenewing": "Browser-Autorisierung wird erneuert…",
+-    "remoteRenewalFailed": "Die Erneuerung konnte den Dienst nicht erreichen oder nicht erfolgreich abgeschlossen werden. BrowserSkill versucht es erneut; die aktuelle Autorisierung bleibt bis zum Ablauf nutzbar.",
++    "remoteRenewalFailed": "Die Erneuerung konnte den Dienst nicht erreichen oder nicht erfolgreich abgeschlossen werden. Likeni Browser versucht es erneut; die aktuelle Autorisierung bleibt bis zum Ablauf nutzbar.",
+     "remoteRejected": "Der Server hat die Autorisierung abgelehnt. Prüfen Sie den Server oder verwenden Sie einen neuen Kopplungslink.",
+     "remoteExpired": "Die Autorisierung ist abgelaufen. Verwenden Sie einen neuen Kopplungslink, um sich erneut zu verbinden.",
+-    "remoteUnconfirmed": "Die zuletzt bestätigte Autorisierung ist abgelaufen, eine Erneuerung könnte jedoch erfolgreich gewesen sein. BrowserSkill wiederholt die ausstehende Erneuerung; prüfen Sie den Server, falls dies weiterhin auftritt.",
++    "remoteUnconfirmed": "Die zuletzt bestätigte Autorisierung ist abgelaufen, eine Erneuerung könnte jedoch erfolgreich gewesen sein. Likeni Browser wiederholt die ausstehende Erneuerung; prüfen Sie den Server, falls dies weiterhin auftritt.",
+     "connectionSettings": "Verbindungseinstellungen",
+     "connectionMode": "Verbindungsmodus",
+     "connectionLocal": "Lokal",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "Verbinden Sie dieses Browserprofil mit bsk, um die Anweisungen zu kopieren.",
+       "copyButton": "Anweisungen kopieren",
+       "copyFailed": "Die Anweisungen konnten nicht kopiert werden. Bitte versuchen Sie es erneut.",
+-      "promptTemplate": "Nutze für diese Aufgabe BrowserSkill im Browser {{name}} (Instanz-ID: {{instanceId}}). Starte jede neue Sitzung für diese Aufgabe über die passende Schnittstelle:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nNutze in DeepSeek Harness den Tool-Aufruf. Führe den CLI-Befehl nicht zusätzlich aus.\nWenn diese Instanz nicht verbunden ist, halte an und bitte mich, dieses Profil wieder zu verbinden. Lasse --browser / browser nicht weg und wechsle nicht zu einer anderen Instanz.",
++      "promptTemplate": "Nutze für diese Aufgabe Likeni Browser im Browser {{name}} (Instanz-ID: {{instanceId}}). Starte jede neue Sitzung für diese Aufgabe über die passende Schnittstelle:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nNutze in DeepSeek Harness den Tool-Aufruf. Führe den CLI-Befehl nicht zusätzlich aus.\nWenn diese Instanz nicht verbunden ist, halte an und bitte mich, dieses Profil wieder zu verbinden. Lasse --browser / browser nicht weg und wechsle nicht zu einer anderen Instanz.",
+       "title": "Aktueller Browser",
+       "unnamed": "Unbenannter Browser"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "Dienstprotokoll: {{actual}}. Die Erweiterung benötigt {{required}} oder ein neueres kompatibles Protokoll.",
+       "version": "Aktuell ausgeführt: bsk {{version}}",
+       "notificationMessage": "Browseraufgaben sind nicht verfügbar. Aktualisieren Sie bsk auf dem Computer, auf dem der Browserdienst läuft, und stellen Sie sicher, dass auch der laufende Dienst aktualisiert wurde.",
+-      "toolbarTitle": "BrowserSkill: bsk-Browserdienst aktualisieren",
++      "toolbarTitle": "Likeni Browser: bsk-Browserdienst aktualisieren",
+       "notificationButton": "Update-Anleitung anzeigen"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "Anfrage läuft in {{count}} s ab",
+     "deny": "Ablehnen",
+     "allow": "Erlauben",
+-    "notificationTitle": "BrowserSkill: Agent möchte einen Tab ausleihen",
++    "notificationTitle": "Likeni Browser: Agent möchte einen Tab ausleihen",
+     "notificationBody": "Genehmigen oder lehnen Sie die Ausleihe von „{{tabTitle}}“ in Ihrem Browser ab."
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "Einklappen",
+     "expand": "Ausklappen",
+     "dragHandle": "Zum Verschieben ziehen",
+-    "notificationTitle": "BrowserSkill: Agent benötigt Ihre Hilfe"
++    "notificationTitle": "Likeni Browser: Agent benötigt Ihre Hilfe"
+   },
+   "recordOverlay": {
+     "recording": "Ihre Aktionen werden aufgezeichnet",
+@@ -324,8 +324,8 @@
+     "partialLabel": "Teilweiser Verlauf",
+     "partialDescription": "Die Aufzeichnung begann um {{time}}. Pausierte Zeiträume wurden nicht aufgezeichnet; siehe die Zeitleiste unten.",
+     "inputRedacted": "Eingabeinhalt ausgeblendet",
+-    "empty": "Noch keine Aufgaben aufgezeichnet. Künftige BrowserSkill-Vorgänge werden hier angezeigt.",
+-    "disconnected": "Der lokale Dienst ist getrennt. Starten Sie den BrowserSkill-Dienst und versuchen Sie es erneut. Der vorhandene Verlauf bleibt auf Ihrem Computer.",
++    "empty": "Noch keine Aufgaben aufgezeichnet. Künftige Likeni Browser-Vorgänge werden hier angezeigt.",
++    "disconnected": "Der lokale Dienst ist getrennt. Starten Sie den Likeni Browser-Dienst und versuchen Sie es erneut. Der vorhandene Verlauf bleibt auf Ihrem Computer.",
+     "unsupported": "Dieser lokale Dienst unterstützt kein Vorgangsprotokoll. Aktualisieren Sie bsk und versuchen Sie es erneut.",
+     "requestFailed": "Der Prüfverlauf konnte nicht gelesen oder gespeichert werden. Prüfen Sie den lokalen Speicher und die Verfügbarkeit der Aufgabe, oder versuchen Sie es nach Abschluss der Aufgabe erneut.",
+     "privacyShort": "30 Tage lokal gespeichert. Eingabeinhalt ist ausgeblendet.",
+@@ -419,7 +419,7 @@
+     "disconnected": "Verbinden Sie den Browser, um das Debugging zu starten.",
+     "emptyTitle": "Mit einer Debugging-Aufgabe beginnen",
+     "emptyHelp": "Nennen Sie Ihrem Agenten die Website und das Problem. Er kann eine Aufgabe erstellen und die Aufzeichnung starten.",
+-    "prompt": "Nutze das Website-Debugging von BrowserSkill. Starte die Aufzeichnung, bevor du die Seite aufrufst und das Problem reproduzierst. Zeichne Anfragen, Antworten, Konsole und Seitenkontext auf und untersuche das Problem anhand dieser Belege. Beende die Aufzeichnung und exportiere die Ergebnisse, damit ich sie prüfen kann.",
++    "prompt": "Nutze das Website-Debugging von Likeni Browser. Starte die Aufzeichnung, bevor du die Seite aufrufst und das Problem reproduzierst. Zeichne Anfragen, Antworten, Konsole und Seitenkontext auf und untersuche das Problem anhand dieser Belege. Beende die Aufzeichnung und exportiere die Ergebnisse, damit ich sie prüfen kann.",
+     "copyPrompt": "Agent-Prompt kopieren",
+     "copied": "Kopiert",
+     "copyFailed": "Kopieren fehlgeschlagen. Versuchen Sie es erneut.",
+diff --git a/packages/i18n/src/locales/en-US/extension.json b/packages/i18n/src/locales/en-US/extension.json
+index 59d3c79..9b8e364 100644
+--- a/packages/i18n/src/locales/en-US/extension.json
++++ b/packages/i18n/src/locales/en-US/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "Connected to an older daemon (protocol v{{cliProtocol}}). Update the CLI and daemon for full support of Automation settings.",
+     "brandCategory": "Browser Automation",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "Disconnected",
+       "connecting": "Connecting…",
+@@ -35,8 +35,8 @@
+       "disabled": "Connection off"
+     },
+     "stateDetail": {
+-      "disconnected": "Open BrowserSkill to connect.",
+-      "connecting": "Connecting to BrowserSkill…",
++      "disconnected": "Open Likeni Browser to connect.",
++      "connecting": "Connecting to Likeni Browser…",
+       "connected": "Ready for automation tasks.",
+       "version_skew": "Protocol versions differ. Please upgrade."
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "Upgradable",
+       "disabled": "Off"
+     },
+-    "connectionToggleTitle": "BrowserSkill connection",
++    "connectionToggleTitle": "Likeni Browser connection",
+     "controlHintsToggleTitle": "Control hints",
+     "controlHintsToggleHint": "Show the status pill and orange glow while the Agent controls a page.",
+     "controlHintsInfoLabel": "About control hints",
+@@ -83,7 +83,7 @@
+       "title": "Browser name",
+       "placeholder": "e.g. Work profile",
+       "save": "Save",
+-      "hint": "Use a unique name when talking to your agent. Saving briefly reconnects BrowserSkill.",
++      "hint": "Use a unique name when talking to your agent. Saving briefly reconnects Likeni Browser.",
+       "busyHint": "Wait for active browser tasks to finish before changing this name.",
+       "instanceIdError": "Choose a name other than an 8-character hexadecimal instance ID.",
+       "edit": "Rename browser",
+@@ -100,7 +100,7 @@
+       "copyButton": "Copy recording instructions",
+       "copied": "Copied",
+       "hintDisconnected": "Available when connected",
+-      "promptTemplate": "Use BrowserSkill's `bsk` CLI to record the browser actions I'm about to demonstrate.\n\nSteps:\n1. Run: {{command}}\n2. Once you confirm it's started, I'll operate in the opened window myself.\n3. After I click Finish, read the written `./trace` bundle (`trace.json` + `states/`) and summarize what I did."
++      "promptTemplate": "Use Likeni Browser's `bsk` CLI to record the browser actions I'm about to demonstrate.\n\nSteps:\n1. Run: {{command}}\n2. Once you confirm it's started, I'll operate in the opened window myself.\n3. After I click Finish, read the written `./trace` bundle (`trace.json` + `states/`) and summarize what I did."
+     },
+     "interaction": {
+       "title": "Automation settings",
+@@ -121,13 +121,13 @@
+     "remoteError": "Pairing did not complete. Check the server connection or try a new pairing link.",
+     "remoteNeedsAttention": "Needs attention",
+     "remoteUnknown": "Connection settings unavailable",
+-    "remoteStorageError": "Could not read connection settings. BrowserSkill will retry. You can explicitly select the local daemon to recover.",
++    "remoteStorageError": "Could not read connection settings. Likeni Browser will retry. You can explicitly select the local daemon to recover.",
+     "remoteExpires": "Authorization expires: {{date}}",
+     "remoteRenewing": "Renewing browser authorization…",
+-    "remoteRenewalFailed": "Renewal could not reach the service or complete successfully. BrowserSkill will retry; the current authorization remains usable until it expires.",
++    "remoteRenewalFailed": "Renewal could not reach the service or complete successfully. Likeni Browser will retry; the current authorization remains usable until it expires.",
+     "remoteRejected": "The server rejected authorization. Check the server or use a new pairing link.",
+     "remoteExpired": "Authorization has expired. Use a new pairing link to reconnect.",
+-    "remoteUnconfirmed": "The last confirmed authorization has expired, but a renewal may have succeeded. BrowserSkill is retrying the pending renewal; check the server if this continues.",
++    "remoteUnconfirmed": "The last confirmed authorization has expired, but a renewal may have succeeded. Likeni Browser is retrying the pending renewal; check the server if this continues.",
+     "connectionSettings": "Connection settings",
+     "connectionMode": "Connection mode",
+     "connectionLocal": "Local",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "Connect this browser profile to bsk to copy its instructions.",
+       "copyButton": "Copy instructions",
+       "copyFailed": "Could not copy the instructions. Please try again.",
+-      "promptTemplate": "For this task, use BrowserSkill in browser {{name}} (instance ID: {{instanceId}}). Start every new session for this task with the appropriate interface:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nIn DeepSeek Harness, use the tool call instead of running the CLI command separately.\nIf this instance is not connected, stop and ask me to reconnect this profile. Do not omit --browser / browser or switch to another instance.",
++      "promptTemplate": "For this task, use Likeni Browser in browser {{name}} (instance ID: {{instanceId}}). Start every new session for this task with the appropriate interface:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nIn DeepSeek Harness, use the tool call instead of running the CLI command separately.\nIf this instance is not connected, stop and ask me to reconnect this profile. Do not omit --browser / browser or switch to another instance.",
+       "title": "Current browser",
+       "unnamed": "Unnamed browser"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "Service protocol: {{actual}}. The extension requires {{required}} or a newer compatible protocol.",
+       "version": "Currently running: bsk {{version}}",
+       "notificationMessage": "Browser tasks are unavailable. Update bsk on the computer running the browser service and make sure the running service is updated too.",
+-      "toolbarTitle": "BrowserSkill: update the bsk browser service",
++      "toolbarTitle": "Likeni Browser: update the bsk browser service",
+       "notificationButton": "View update steps"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "Request expires in {{count}}s",
+     "deny": "Deny",
+     "allow": "Allow",
+-    "notificationTitle": "BrowserSkill: Agent wants to borrow a tab",
++    "notificationTitle": "Likeni Browser: Agent wants to borrow a tab",
+     "notificationBody": "Approve or deny the borrow of \"{{tabTitle}}\" in your browser."
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "Collapse",
+     "expand": "Expand",
+     "dragHandle": "Drag to move",
+-    "notificationTitle": "BrowserSkill: Agent needs your help"
++    "notificationTitle": "Likeni Browser: Agent needs your help"
+   },
+   "recordOverlay": {
+     "recording": "Recording your actions",
+@@ -324,8 +324,8 @@
+     "partialLabel": "Partial history",
+     "partialDescription": "Recording started at {{time}}. Paused intervals were not recorded; see the timeline below.",
+     "inputRedacted": "Input content hidden",
+-    "empty": "No tasks recorded yet. Future BrowserSkill operations will appear here.",
+-    "disconnected": "The local service is disconnected. Start the BrowserSkill service and retry. Existing history remains on your computer.",
++    "empty": "No tasks recorded yet. Future Likeni Browser operations will appear here.",
++    "disconnected": "The local service is disconnected. Start the Likeni Browser service and retry. Existing history remains on your computer.",
+     "unsupported": "This local service does not support operation auditing. Update bsk and retry.",
+     "requestFailed": "Could not read or save audit history. Check local storage and task availability, or retry after the task ends.",
+     "privacyShort": "Saved locally for 30 days. Input content is hidden.",
+@@ -419,7 +419,7 @@
+     "disconnected": "Connect the browser to start debugging.",
+     "emptyTitle": "Start with a debugging task",
+     "emptyHelp": "Tell your agent the website and the issue. It can create a task and start capture.",
+-    "prompt": "Use BrowserSkill website debugging. Start capture before visiting the page and reproducing the issue. Record requests, responses, console and page context; investigate using the evidence. Stop capture and export the results for me to review.",
++    "prompt": "Use Likeni Browser website debugging. Start capture before visiting the page and reproducing the issue. Record requests, responses, console and page context; investigate using the evidence. Stop capture and export the results for me to review.",
+     "copyPrompt": "Copy agent prompt",
+     "copied": "Copied",
+     "copyFailed": "Copy failed. Try again.",
+diff --git a/packages/i18n/src/locales/es-ES/extension.json b/packages/i18n/src/locales/es-ES/extension.json
+index 46727d1..89ef93e 100644
+--- a/packages/i18n/src/locales/es-ES/extension.json
++++ b/packages/i18n/src/locales/es-ES/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "Conectado a un daemon anterior (protocolo v{{cliProtocol}}). Actualiza la CLI y el daemon para admitir completamente los ajustes de automatización.",
+     "brandCategory": "Automatización del navegador",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "Desconectado",
+       "connecting": "Conectando…",
+@@ -35,8 +35,8 @@
+       "disabled": "Conexión desactivada"
+     },
+     "stateDetail": {
+-      "disconnected": "Abre BrowserSkill para conectarte.",
+-      "connecting": "Conectando con BrowserSkill…",
++      "disconnected": "Abre Likeni Browser para conectarte.",
++      "connecting": "Conectando con Likeni Browser…",
+       "connected": "Listo para tareas de automatización.",
+       "version_skew": "Las versiones de protocolo son diferentes. Actualiza, por favor."
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "Actualizable",
+       "disabled": "Desactivado"
+     },
+-    "connectionToggleTitle": "Conexión de BrowserSkill",
++    "connectionToggleTitle": "Conexión de Likeni Browser",
+     "controlHintsToggleTitle": "Indicadores de control",
+     "controlHintsToggleHint": "Muestra la etiqueta de estado y el resplandor naranja mientras el agente controla una página.",
+     "controlHintsInfoLabel": "Acerca de los indicadores de control",
+@@ -83,7 +83,7 @@
+       "title": "Nombre del navegador",
+       "placeholder": "p. ej., Perfil de trabajo",
+       "save": "Guardar",
+-      "hint": "Usa un nombre único para indicar este navegador a tu agente. Al guardar, BrowserSkill se reconecta brevemente.",
++      "hint": "Usa un nombre único para indicar este navegador a tu agente. Al guardar, Likeni Browser se reconecta brevemente.",
+       "busyHint": "Espera a que terminen las tareas activas del navegador antes de cambiar este nombre.",
+       "instanceIdError": "Elige un nombre que no tenga el formato de un ID de instancia hexadecimal de 8 caracteres.",
+       "edit": "Cambiar nombre del navegador",
+@@ -100,7 +100,7 @@
+       "copyButton": "Copiar instrucciones de grabación",
+       "copied": "Copiado",
+       "hintDisconnected": "Disponible al conectar",
+-      "promptTemplate": "Usa la CLI `bsk` de BrowserSkill para grabar las acciones del navegador que voy a realizar a continuación.\n\nPasos:\n1. Ejecuta: {{command}}\n2. Cuando confirmes que se ha iniciado, operaré yo mismo en la ventana abierta.\n3. Después de que haga clic en Finalizar, lee el paquete `./trace` generado (`trace.json` + `states/`) y resume lo que hice."
++      "promptTemplate": "Usa la CLI `bsk` de Likeni Browser para grabar las acciones del navegador que voy a realizar a continuación.\n\nPasos:\n1. Ejecuta: {{command}}\n2. Cuando confirmes que se ha iniciado, operaré yo mismo en la ventana abierta.\n3. Después de que haga clic en Finalizar, lee el paquete `./trace` generado (`trace.json` + `states/`) y resume lo que hice."
+     },
+     "interaction": {
+       "title": "Ajustes de automatización",
+@@ -121,13 +121,13 @@
+     "remoteError": "El emparejamiento no se completó. Comprueba la conexión con el servidor o prueba con un nuevo enlace de emparejamiento.",
+     "remoteNeedsAttention": "Requiere atención",
+     "remoteUnknown": "Ajustes de conexión no disponibles",
+-    "remoteStorageError": "No se pudieron leer los ajustes de conexión. BrowserSkill volverá a intentarlo. También puedes seleccionar explícitamente el daemon local para recuperarte.",
++    "remoteStorageError": "No se pudieron leer los ajustes de conexión. Likeni Browser volverá a intentarlo. También puedes seleccionar explícitamente el daemon local para recuperarte.",
+     "remoteExpires": "La autorización caduca: {{date}}",
+     "remoteRenewing": "Renovando la autorización del navegador…",
+-    "remoteRenewalFailed": "La renovación no pudo contactar con el servicio o no se completó correctamente. BrowserSkill volverá a intentarlo; la autorización actual sigue siendo utilizable hasta que caduque.",
++    "remoteRenewalFailed": "La renovación no pudo contactar con el servicio o no se completó correctamente. Likeni Browser volverá a intentarlo; la autorización actual sigue siendo utilizable hasta que caduque.",
+     "remoteRejected": "El servidor rechazó la autorización. Comprueba el servidor o usa un nuevo enlace de emparejamiento.",
+     "remoteExpired": "La autorización ha caducado. Usa un nuevo enlace de emparejamiento para volver a conectarte.",
+-    "remoteUnconfirmed": "La última autorización confirmada ha caducado, pero es posible que una renovación se haya completado correctamente. BrowserSkill está reintentando la renovación pendiente; comprueba el servidor si esto continúa.",
++    "remoteUnconfirmed": "La última autorización confirmada ha caducado, pero es posible que una renovación se haya completado correctamente. Likeni Browser está reintentando la renovación pendiente; comprueba el servidor si esto continúa.",
+     "connectionSettings": "Ajustes de conexión",
+     "connectionMode": "Modo de conexión",
+     "connectionLocal": "Local",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "Conecta este perfil del navegador a bsk para copiar sus instrucciones.",
+       "copyButton": "Copiar instrucciones",
+       "copyFailed": "No se pudieron copiar las instrucciones. Inténtalo de nuevo.",
+-      "promptTemplate": "Para esta tarea, usa BrowserSkill en el navegador {{name}} (ID de instancia: {{instanceId}}). Inicia cada nueva sesión de esta tarea con la interfaz correspondiente:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nEn DeepSeek Harness, llama a la herramienta sin ejecutar el comando CLI por separado.\nSi esta instancia no está conectada, detente y pídeme que vuelva a conectar este perfil. No omitas --browser / browser ni cambies a otra instancia.",
++      "promptTemplate": "Para esta tarea, usa Likeni Browser en el navegador {{name}} (ID de instancia: {{instanceId}}). Inicia cada nueva sesión de esta tarea con la interfaz correspondiente:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nEn DeepSeek Harness, llama a la herramienta sin ejecutar el comando CLI por separado.\nSi esta instancia no está conectada, detente y pídeme que vuelva a conectar este perfil. No omitas --browser / browser ni cambies a otra instancia.",
+       "title": "Navegador actual",
+       "unnamed": "Navegador sin nombre"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "Protocolo del servicio: {{actual}}. La extensión requiere {{required}} o un protocolo compatible más reciente.",
+       "version": "En ejecución: bsk {{version}}",
+       "notificationMessage": "Las tareas del navegador no están disponibles. Actualiza bsk en el equipo que ejecuta el servicio de navegador y comprueba que el servicio en ejecución también esté actualizado.",
+-      "toolbarTitle": "BrowserSkill: actualiza el servicio de navegador bsk",
++      "toolbarTitle": "Likeni Browser: actualiza el servicio de navegador bsk",
+       "notificationButton": "Ver cómo actualizar"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "La solicitud caduca en {{count}} s",
+     "deny": "Denegar",
+     "allow": "Permitir",
+-    "notificationTitle": "BrowserSkill: el agente quiere tomar prestada una pestaña",
++    "notificationTitle": "Likeni Browser: el agente quiere tomar prestada una pestaña",
+     "notificationBody": "Aprueba o deniega el préstamo de «{{tabTitle}}» en tu navegador."
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "Contraer",
+     "expand": "Expandir",
+     "dragHandle": "Arrastra para mover",
+-    "notificationTitle": "BrowserSkill: el agente necesita tu ayuda"
++    "notificationTitle": "Likeni Browser: el agente necesita tu ayuda"
+   },
+   "recordOverlay": {
+     "recording": "Grabando tus acciones",
+@@ -324,8 +324,8 @@
+     "partialLabel": "Historial parcial",
+     "partialDescription": "La grabación comenzó a las {{time}}. Los intervalos en pausa no se registraron; consulta la línea de tiempo a continuación.",
+     "inputRedacted": "Contenido de entrada oculto",
+-    "empty": "Aún no hay tareas registradas. Las futuras operaciones de BrowserSkill aparecerán aquí.",
+-    "disconnected": "El servicio local está desconectado. Inicia el servicio de BrowserSkill y vuelve a intentarlo. El historial existente permanece en tu ordenador.",
++    "empty": "Aún no hay tareas registradas. Las futuras operaciones de Likeni Browser aparecerán aquí.",
++    "disconnected": "El servicio local está desconectado. Inicia el servicio de Likeni Browser y vuelve a intentarlo. El historial existente permanece en tu ordenador.",
+     "unsupported": "Este servicio local no admite la auditoría de operaciones. Actualiza bsk y vuelve a intentarlo.",
+     "requestFailed": "No se pudo leer o guardar el historial de auditoría. Comprueba el almacenamiento local y la disponibilidad de la tarea, o vuelve a intentarlo cuando la tarea finalice.",
+     "privacyShort": "Guardado localmente durante 30 días. El contenido de entrada está oculto.",
+@@ -419,7 +419,7 @@
+     "disconnected": "Conecta el navegador para iniciar la depuración.",
+     "emptyTitle": "Empieza con una tarea de depuración",
+     "emptyHelp": "Indica a tu agente el sitio web y el problema. Puede crear una tarea e iniciar la captura.",
+-    "prompt": "Usa la depuración de sitios web de BrowserSkill. Inicia la captura antes de visitar la página y reproducir el problema. Registra las solicitudes, las respuestas, la consola y el contexto de la página; investiga a partir de esas evidencias. Detén la captura y exporta los resultados para que pueda revisarlos.",
++    "prompt": "Usa la depuración de sitios web de Likeni Browser. Inicia la captura antes de visitar la página y reproducir el problema. Registra las solicitudes, las respuestas, la consola y el contexto de la página; investiga a partir de esas evidencias. Detén la captura y exporta los resultados para que pueda revisarlos.",
+     "copyPrompt": "Copiar instrucciones para el agente",
+     "copied": "Copiado",
+     "copyFailed": "No se pudo copiar. Inténtalo de nuevo.",
+diff --git a/packages/i18n/src/locales/fr-FR/extension.json b/packages/i18n/src/locales/fr-FR/extension.json
+index 0ce200c..edf21c2 100644
+--- a/packages/i18n/src/locales/fr-FR/extension.json
++++ b/packages/i18n/src/locales/fr-FR/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "Connecté à un daemon plus ancien (protocole v{{cliProtocol}}). Mettez à jour le CLI et le daemon pour profiter pleinement des paramètres d'automatisation.",
+     "brandCategory": "Automatisation du navigateur",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "Déconnecté",
+       "connecting": "Connexion…",
+@@ -35,8 +35,8 @@
+       "disabled": "Connexion désactivée"
+     },
+     "stateDetail": {
+-      "disconnected": "Ouvrez BrowserSkill pour vous connecter.",
+-      "connecting": "Connexion à BrowserSkill…",
++      "disconnected": "Ouvrez Likeni Browser pour vous connecter.",
++      "connecting": "Connexion à Likeni Browser…",
+       "connected": "Prêt pour les tâches d'automatisation.",
+       "version_skew": "Les versions de protocole diffèrent. Veuillez mettre à jour."
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "Mise à jour possible",
+       "disabled": "Désactivé"
+     },
+-    "connectionToggleTitle": "Connexion BrowserSkill",
++    "connectionToggleTitle": "Connexion Likeni Browser",
+     "controlHintsToggleTitle": "Indices de contrôle",
+     "controlHintsToggleHint": "Affiche la pastille d'état et le halo orange pendant que l'Agent contrôle une page.",
+     "controlHintsInfoLabel": "À propos des indices de contrôle",
+@@ -83,7 +83,7 @@
+       "title": "Nom du navigateur",
+       "placeholder": "ex. : Profil professionnel",
+       "save": "Enregistrer",
+-      "hint": "Utilisez un nom unique pour indiquer ce navigateur à votre agent. L'enregistrement reconnecte brièvement BrowserSkill.",
++      "hint": "Utilisez un nom unique pour indiquer ce navigateur à votre agent. L'enregistrement reconnecte brièvement Likeni Browser.",
+       "busyHint": "Attendez la fin des tâches actives du navigateur avant de modifier ce nom.",
+       "instanceIdError": "Choisissez un nom différent d'un ID d'instance hexadécimal de 8 caractères.",
+       "edit": "Renommer le navigateur",
+@@ -100,7 +100,7 @@
+       "copyButton": "Copier les instructions d'enregistrement",
+       "copied": "Copié",
+       "hintDisconnected": "Disponible une fois connecté",
+-      "promptTemplate": "Utilise la CLI `bsk` de BrowserSkill pour enregistrer les actions du navigateur que je vais effectuer.\n\nÉtapes :\n1. Exécute : {{command}}\n2. Une fois que tu confirmes que c'est démarré, j'agirai moi-même dans la fenêtre ouverte.\n3. Après que j'aurai cliqué sur Terminer, lis le pack `./trace` généré (`trace.json` + `states/`) et résume ce que j'ai fait."
++      "promptTemplate": "Utilise la CLI `bsk` de Likeni Browser pour enregistrer les actions du navigateur que je vais effectuer.\n\nÉtapes :\n1. Exécute : {{command}}\n2. Une fois que tu confirmes que c'est démarré, j'agirai moi-même dans la fenêtre ouverte.\n3. Après que j'aurai cliqué sur Terminer, lis le pack `./trace` généré (`trace.json` + `states/`) et résume ce que j'ai fait."
+     },
+     "interaction": {
+       "title": "Paramètres d'automatisation",
+@@ -121,13 +121,13 @@
+     "remoteError": "Le couplage ne s'est pas terminé. Vérifiez la connexion au serveur ou essayez un nouveau lien de couplage.",
+     "remoteNeedsAttention": "Nécessite une attention",
+     "remoteUnknown": "Paramètres de connexion indisponibles",
+-    "remoteStorageError": "Impossible de lire les paramètres de connexion. BrowserSkill réessaiera. Vous pouvez sélectionner explicitement le daemon local pour récupérer.",
++    "remoteStorageError": "Impossible de lire les paramètres de connexion. Likeni Browser réessaiera. Vous pouvez sélectionner explicitement le daemon local pour récupérer.",
+     "remoteExpires": "L'autorisation expire : {{date}}",
+     "remoteRenewing": "Renouvellement de l'autorisation du navigateur…",
+-    "remoteRenewalFailed": "Le renouvellement n'a pas pu joindre le service ou s'est terminé avec un échec. BrowserSkill réessaiera ; l'autorisation actuelle reste utilisable jusqu'à son expiration.",
++    "remoteRenewalFailed": "Le renouvellement n'a pas pu joindre le service ou s'est terminé avec un échec. Likeni Browser réessaiera ; l'autorisation actuelle reste utilisable jusqu'à son expiration.",
+     "remoteRejected": "Le serveur a rejeté l'autorisation. Vérifiez le serveur ou utilisez un nouveau lien de couplage.",
+     "remoteExpired": "L'autorisation a expiré. Utilisez un nouveau lien de couplage pour vous reconnecter.",
+-    "remoteUnconfirmed": "La dernière autorisation confirmée a expiré, mais un renouvellement a peut-être réussi. BrowserSkill retente le renouvellement en attente ; vérifiez le serveur si cela persiste.",
++    "remoteUnconfirmed": "La dernière autorisation confirmée a expiré, mais un renouvellement a peut-être réussi. Likeni Browser retente le renouvellement en attente ; vérifiez le serveur si cela persiste.",
+     "connectionSettings": "Paramètres de connexion",
+     "connectionMode": "Mode de connexion",
+     "connectionLocal": "Local",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "Connectez ce profil de navigateur à bsk pour copier ses instructions.",
+       "copyButton": "Copier les instructions",
+       "copyFailed": "Impossible de copier les instructions. Réessayez.",
+-      "promptTemplate": "Pour cette tâche, utilise BrowserSkill dans le navigateur {{name}} (ID d’instance : {{instanceId}}). Démarre chaque nouvelle session de cette tâche avec l'interface appropriée :\nCLI : {{command}}\nDeepSeek Harness : {{toolCall}}\nDans DeepSeek Harness, appelle l'outil sans exécuter séparément la commande CLI.\nSi cette instance n'est pas connectée, arrête-toi et demande-moi de reconnecter ce profil. N'omets pas --browser / browser et ne passe pas à une autre instance.",
++      "promptTemplate": "Pour cette tâche, utilise Likeni Browser dans le navigateur {{name}} (ID d’instance : {{instanceId}}). Démarre chaque nouvelle session de cette tâche avec l'interface appropriée :\nCLI : {{command}}\nDeepSeek Harness : {{toolCall}}\nDans DeepSeek Harness, appelle l'outil sans exécuter séparément la commande CLI.\nSi cette instance n'est pas connectée, arrête-toi et demande-moi de reconnecter ce profil. N'omets pas --browser / browser et ne passe pas à une autre instance.",
+       "title": "Navigateur actuel",
+       "unnamed": "Navigateur sans nom"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "Protocole du service : {{actual}}. L’extension nécessite {{required}} ou un protocole compatible plus récent.",
+       "version": "Version en cours d’exécution : bsk {{version}}",
+       "notificationMessage": "Les tâches de navigateur sont indisponibles. Mettez à jour bsk sur l’ordinateur qui exécute le service et vérifiez que le service en cours d’exécution est également à jour.",
+-      "toolbarTitle": "BrowserSkill : mise à jour du service de navigateur bsk requise",
++      "toolbarTitle": "Likeni Browser : mise à jour du service de navigateur bsk requise",
+       "notificationButton": "Voir les étapes de mise à jour"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "La demande expire dans {{count}} s",
+     "deny": "Refuser",
+     "allow": "Autoriser",
+-    "notificationTitle": "BrowserSkill : l'Agent souhaite emprunter un onglet",
++    "notificationTitle": "Likeni Browser : l'Agent souhaite emprunter un onglet",
+     "notificationBody": "Approuvez ou refusez l'emprunt de « {{tabTitle}} » dans votre navigateur."
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "Réduire",
+     "expand": "Développer",
+     "dragHandle": "Glisser pour déplacer",
+-    "notificationTitle": "BrowserSkill : l'Agent a besoin de votre aide"
++    "notificationTitle": "Likeni Browser : l'Agent a besoin de votre aide"
+   },
+   "recordOverlay": {
+     "recording": "Enregistrement de vos actions",
+@@ -324,8 +324,8 @@
+     "partialLabel": "Historique partiel",
+     "partialDescription": "L'enregistrement a commencé à {{time}}. Les intervalles en pause n'ont pas été enregistrés ; voir la chronologie ci-dessous.",
+     "inputRedacted": "Contenu de saisie masqué",
+-    "empty": "Aucune tâche enregistrée pour l'instant. Les futures opérations BrowserSkill apparaîtront ici.",
+-    "disconnected": "Le service local est déconnecté. Démarrez le service BrowserSkill et réessayez. L'historique existant reste sur votre ordinateur.",
++    "empty": "Aucune tâche enregistrée pour l'instant. Les futures opérations Likeni Browser apparaîtront ici.",
++    "disconnected": "Le service local est déconnecté. Démarrez le service Likeni Browser et réessayez. L'historique existant reste sur votre ordinateur.",
+     "unsupported": "Ce service local ne prend pas en charge l'audit des opérations. Mettez à jour bsk et réessayez.",
+     "requestFailed": "Impossible de lire ou d'enregistrer l'historique d'audit. Vérifiez le stockage local et la disponibilité de la tâche, ou réessayez après la fin de la tâche.",
+     "privacyShort": "Enregistré localement pendant 30 jours. Le contenu de saisie est masqué.",
+@@ -419,7 +419,7 @@
+     "disconnected": "Connectez le navigateur pour démarrer le débogage.",
+     "emptyTitle": "Commencez par une tâche de débogage",
+     "emptyHelp": "Indiquez le site et le problème à votre agent. Il pourra créer une tâche et démarrer la capture.",
+-    "prompt": "Utilise le débogage de sites web de BrowserSkill. Démarre la capture avant d'ouvrir la page et de reproduire le problème. Enregistre les requêtes, les réponses, la console et le contexte de page ; examine le problème à partir de ces éléments. Arrête la capture et exporte les résultats pour que je puisse les consulter.",
++    "prompt": "Utilise le débogage de sites web de Likeni Browser. Démarre la capture avant d'ouvrir la page et de reproduire le problème. Enregistre les requêtes, les réponses, la console et le contexte de page ; examine le problème à partir de ces éléments. Arrête la capture et exporte les résultats pour que je puisse les consulter.",
+     "copyPrompt": "Copier les instructions pour l'agent",
+     "copied": "Copié",
+     "copyFailed": "Échec de la copie. Réessayez.",
+diff --git a/packages/i18n/src/locales/it-IT/extension.json b/packages/i18n/src/locales/it-IT/extension.json
+index 9465ede..dbbdcb7 100644
+--- a/packages/i18n/src/locales/it-IT/extension.json
++++ b/packages/i18n/src/locales/it-IT/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "Connesso a un daemon precedente (protocollo v{{cliProtocol}}). Aggiorna la CLI e il daemon per supportare completamente le impostazioni di automazione.",
+     "brandCategory": "Automazione del browser",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "Disconnesso",
+       "connecting": "Connessione…",
+@@ -35,8 +35,8 @@
+       "disabled": "Connessione disattivata"
+     },
+     "stateDetail": {
+-      "disconnected": "Apri BrowserSkill per connetterti.",
+-      "connecting": "Connessione a BrowserSkill…",
++      "disconnected": "Apri Likeni Browser per connetterti.",
++      "connecting": "Connessione a Likeni Browser…",
+       "connected": "Pronto per le attività di automazione.",
+       "version_skew": "Le versioni del protocollo sono diverse. Aggiorna."
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "Aggiornabile",
+       "disabled": "Disattivato"
+     },
+-    "connectionToggleTitle": "Connessione BrowserSkill",
++    "connectionToggleTitle": "Connessione Likeni Browser",
+     "controlHintsToggleTitle": "Indicatori di controllo",
+     "controlHintsToggleHint": "Mostra l'indicatore di stato e il bagliore arancione mentre l'agente controlla una pagina.",
+     "controlHintsInfoLabel": "Informazioni sugli indicatori di controllo",
+@@ -83,7 +83,7 @@
+       "title": "Nome del browser",
+       "placeholder": "es. Profilo di lavoro",
+       "save": "Salva",
+-      "hint": "Usa un nome univoco per indicare questo browser al tuo agente. Il salvataggio riconnette brevemente BrowserSkill.",
++      "hint": "Usa un nome univoco per indicare questo browser al tuo agente. Il salvataggio riconnette brevemente Likeni Browser.",
+       "busyHint": "Attendi che le attività del browser in corso terminino prima di modificare questo nome.",
+       "instanceIdError": "Scegli un nome diverso da un ID istanza esadecimale di 8 caratteri.",
+       "edit": "Rinomina browser",
+@@ -100,7 +100,7 @@
+       "copyButton": "Copia le istruzioni di registrazione",
+       "copied": "Copiato",
+       "hintDisconnected": "Disponibile una volta connesso",
+-      "promptTemplate": "Usa la CLI `bsk` di BrowserSkill per registrare le azioni del browser che sto per mostrare.\n\nPassaggi:\n1. Esegui: {{command}}\n2. Una volta confermato l'avvio, opererò io stesso nella finestra aperta.\n3. Dopo aver cliccato su Fine, leggi il pacchetto `./trace` scritto (`trace.json` + `states/`) e riassumi cosa ho fatto."
++      "promptTemplate": "Usa la CLI `bsk` di Likeni Browser per registrare le azioni del browser che sto per mostrare.\n\nPassaggi:\n1. Esegui: {{command}}\n2. Una volta confermato l'avvio, opererò io stesso nella finestra aperta.\n3. Dopo aver cliccato su Fine, leggi il pacchetto `./trace` scritto (`trace.json` + `states/`) e riassumi cosa ho fatto."
+     },
+     "interaction": {
+       "title": "Impostazioni di automazione",
+@@ -121,13 +121,13 @@
+     "remoteError": "Associazione non completata. Controlla la connessione al server o prova un nuovo link di associazione.",
+     "remoteNeedsAttention": "Richiede attenzione",
+     "remoteUnknown": "Impostazioni di connessione non disponibili",
+-    "remoteStorageError": "Impossibile leggere le impostazioni di connessione. BrowserSkill riproverà. Puoi selezionare esplicitamente il daemon locale per ripristinare.",
++    "remoteStorageError": "Impossibile leggere le impostazioni di connessione. Likeni Browser riproverà. Puoi selezionare esplicitamente il daemon locale per ripristinare.",
+     "remoteExpires": "L'autorizzazione scade: {{date}}",
+     "remoteRenewing": "Rinnovo dell'autorizzazione del browser…",
+-    "remoteRenewalFailed": "Il rinnovo non è riuscito a raggiungere il servizio o a completarsi correttamente. BrowserSkill riproverà; l'autorizzazione attuale resta utilizzabile fino alla scadenza.",
++    "remoteRenewalFailed": "Il rinnovo non è riuscito a raggiungere il servizio o a completarsi correttamente. Likeni Browser riproverà; l'autorizzazione attuale resta utilizzabile fino alla scadenza.",
+     "remoteRejected": "Il server ha rifiutato l'autorizzazione. Controlla il server o usa un nuovo link di associazione.",
+     "remoteExpired": "L'autorizzazione è scaduta. Usa un nuovo link di associazione per riconnetterti.",
+-    "remoteUnconfirmed": "L'ultima autorizzazione confermata è scaduta, ma un rinnovo potrebbe essere riuscito. BrowserSkill sta ritentando il rinnovo in sospeso; controlla il server se il problema persiste.",
++    "remoteUnconfirmed": "L'ultima autorizzazione confermata è scaduta, ma un rinnovo potrebbe essere riuscito. Likeni Browser sta ritentando il rinnovo in sospeso; controlla il server se il problema persiste.",
+     "connectionSettings": "Impostazioni di connessione",
+     "connectionMode": "Modalità di connessione",
+     "connectionLocal": "Locale",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "Collega questo profilo del browser a bsk per copiarne le istruzioni.",
+       "copyButton": "Copia istruzioni",
+       "copyFailed": "Impossibile copiare le istruzioni. Riprova.",
+-      "promptTemplate": "Per questa attività, usa BrowserSkill nel browser {{name}} (ID istanza: {{instanceId}}). Avvia ogni nuova sessione di questa attività con l'interfaccia appropriata:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nIn DeepSeek Harness, chiama lo strumento senza eseguire separatamente il comando CLI.\nSe questa istanza non è connessa, fermati e chiedimi di riconnettere questo profilo. Non omettere --browser / browser e non passare a un'altra istanza.",
++      "promptTemplate": "Per questa attività, usa Likeni Browser nel browser {{name}} (ID istanza: {{instanceId}}). Avvia ogni nuova sessione di questa attività con l'interfaccia appropriata:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nIn DeepSeek Harness, chiama lo strumento senza eseguire separatamente il comando CLI.\nSe questa istanza non è connessa, fermati e chiedimi di riconnettere questo profilo. Non omettere --browser / browser e non passare a un'altra istanza.",
+       "title": "Browser attuale",
+       "unnamed": "Browser senza nome"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "Protocollo del servizio: {{actual}}. L’estensione richiede {{required}} o un protocollo compatibile più recente.",
+       "version": "Attualmente in esecuzione: bsk {{version}}",
+       "notificationMessage": "Le attività del browser non sono disponibili. Aggiorna bsk sul computer che esegue il servizio browser e verifica che anche il servizio in esecuzione sia aggiornato.",
+-      "toolbarTitle": "BrowserSkill: aggiorna il servizio browser bsk",
++      "toolbarTitle": "Likeni Browser: aggiorna il servizio browser bsk",
+       "notificationButton": "Visualizza come aggiornare"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "La richiesta scade tra {{count}} s",
+     "deny": "Rifiuta",
+     "allow": "Consenti",
+-    "notificationTitle": "BrowserSkill: l'agente vuole prendere in prestito una scheda",
++    "notificationTitle": "Likeni Browser: l'agente vuole prendere in prestito una scheda",
+     "notificationBody": "Approva o rifiuta il prestito di «{{tabTitle}}» nel tuo browser."
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "Comprimi",
+     "expand": "Espandi",
+     "dragHandle": "Trascina per spostare",
+-    "notificationTitle": "BrowserSkill: l'agente ha bisogno del tuo aiuto"
++    "notificationTitle": "Likeni Browser: l'agente ha bisogno del tuo aiuto"
+   },
+   "recordOverlay": {
+     "recording": "Registrazione delle tue azioni",
+@@ -324,8 +324,8 @@
+     "partialLabel": "Cronologia parziale",
+     "partialDescription": "La registrazione è iniziata alle {{time}}. Gli intervalli in pausa non sono stati registrati; consulta la sequenza temporale qui sotto.",
+     "inputRedacted": "Contenuto di input nascosto",
+-    "empty": "Nessuna attività registrata finora. Le future operazioni di BrowserSkill appariranno qui.",
+-    "disconnected": "Il servizio locale è disconnesso. Avvia il servizio BrowserSkill e riprova. La cronologia esistente resta sul tuo computer.",
++    "empty": "Nessuna attività registrata finora. Le future operazioni di Likeni Browser appariranno qui.",
++    "disconnected": "Il servizio locale è disconnesso. Avvia il servizio Likeni Browser e riprova. La cronologia esistente resta sul tuo computer.",
+     "unsupported": "Questo servizio locale non supporta il controllo delle operazioni. Aggiorna bsk e riprova.",
+     "requestFailed": "Impossibile leggere o salvare la cronologia di controllo. Verifica l'archiviazione locale e la disponibilità dell'attività, oppure riprova dopo il termine dell'attività.",
+     "privacyShort": "Salvato localmente per 30 giorni. Il contenuto di input è nascosto.",
+@@ -419,7 +419,7 @@
+     "disconnected": "Connetti il browser per avviare il debug.",
+     "emptyTitle": "Inizia con un'attività di debug",
+     "emptyHelp": "Indica all'agente il sito web e il problema. Può creare un'attività e avviare l'acquisizione.",
+-    "prompt": "Usa il debug dei siti web di BrowserSkill. Avvia l'acquisizione prima di visitare la pagina e riprodurre il problema. Registra richieste, risposte, console e contesto della pagina; analizza il problema sulla base dei dati raccolti. Arresta l'acquisizione ed esporta i risultati affinché io possa consultarli.",
++    "prompt": "Usa il debug dei siti web di Likeni Browser. Avvia l'acquisizione prima di visitare la pagina e riprodurre il problema. Registra richieste, risposte, console e contesto della pagina; analizza il problema sulla base dei dati raccolti. Arresta l'acquisizione ed esporta i risultati affinché io possa consultarli.",
+     "copyPrompt": "Copia istruzioni per l'agente",
+     "copied": "Copiato",
+     "copyFailed": "Copia non riuscita. Riprova.",
+diff --git a/packages/i18n/src/locales/ja-JP/extension.json b/packages/i18n/src/locales/ja-JP/extension.json
+index 93e5ba6..3395593 100644
+--- a/packages/i18n/src/locales/ja-JP/extension.json
++++ b/packages/i18n/src/locales/ja-JP/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "古いバージョンのデーモンに接続しています(プロトコル v{{cliProtocol}})。自動化設定を完全にサポートするには、CLI とデーモンを更新してください。",
+     "brandCategory": "ブラウザ自動化",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "未接続",
+       "connecting": "接続中…",
+@@ -35,8 +35,8 @@
+       "disabled": "接続オフ"
+     },
+     "stateDetail": {
+-      "disconnected": "BrowserSkill を開いて接続してください。",
+-      "connecting": "BrowserSkill に接続中…",
++      "disconnected": "Likeni Browser を開いて接続してください。",
++      "connecting": "Likeni Browser に接続中…",
+       "connected": "自動化タスクを実行できます。",
+       "version_skew": "プロトコルのバージョンが異なります。アップグレードしてください。"
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "アップグレード可能",
+       "disabled": "オフ"
+     },
+-    "connectionToggleTitle": "BrowserSkill 接続",
++    "connectionToggleTitle": "Likeni Browser 接続",
+     "controlHintsToggleTitle": "操作ヒント",
+     "controlHintsToggleHint": "エージェントがページを操作している間、ステータス表示とオレンジ色の光を表示します。",
+     "controlHintsInfoLabel": "操作ヒントについて",
+@@ -83,7 +83,7 @@
+       "title": "ブラウザ名",
+       "placeholder": "例：仕事用プロファイル",
+       "save": "保存",
+-      "hint": "エージェントにブラウザを指定するため、一意の名前を付けてください。保存すると BrowserSkill が一時的に再接続します。",
++      "hint": "エージェントにブラウザを指定するため、一意の名前を付けてください。保存すると Likeni Browser が一時的に再接続します。",
+       "busyHint": "実行中のブラウザタスクが終了してから名前を変更してください。",
+       "instanceIdError": "8 桁の16進数のインスタンス ID 形式以外の名前を指定してください。",
+       "edit": "ブラウザ名を変更",
+@@ -100,7 +100,7 @@
+       "copyButton": "記録の指示をコピー",
+       "copied": "コピーしました",
+       "hintDisconnected": "接続すると利用できます",
+-      "promptTemplate": "これから私が行うブラウザ操作を、BrowserSkill の `bsk` CLI を使って記録してください。\n\n手順:\n1. 次を実行してください:{{command}}\n2. 開始したことを確認したら、開いたウィンドウで私自身が操作します。\n3. 私が「完了」をクリックしたら、生成された `./trace` バンドル(`trace.json` + `states/`)を読み込み、私が行った内容を要約してください。"
++      "promptTemplate": "これから私が行うブラウザ操作を、Likeni Browser の `bsk` CLI を使って記録してください。\n\n手順:\n1. 次を実行してください:{{command}}\n2. 開始したことを確認したら、開いたウィンドウで私自身が操作します。\n3. 私が「完了」をクリックしたら、生成された `./trace` バンドル(`trace.json` + `states/`)を読み込み、私が行った内容を要約してください。"
+     },
+     "interaction": {
+       "title": "自動化設定",
+@@ -121,13 +121,13 @@
+     "remoteError": "ペアリングが完了しませんでした。サーバーの接続を確認するか、新しいペアリングリンクでもう一度お試しください。",
+     "remoteNeedsAttention": "要確認",
+     "remoteUnknown": "接続設定を利用できません",
+-    "remoteStorageError": "接続設定を読み込めませんでした。BrowserSkill が自動的に再試行します。ローカルデーモンを明示的に選択して復旧することもできます。",
++    "remoteStorageError": "接続設定を読み込めませんでした。Likeni Browser が自動的に再試行します。ローカルデーモンを明示的に選択して復旧することもできます。",
+     "remoteExpires": "認証の有効期限:{{date}}",
+     "remoteRenewing": "ブラウザの認証を更新中…",
+-    "remoteRenewalFailed": "更新がサービスに到達できなかったか、正常に完了しませんでした。BrowserSkill が自動的に再試行します。現在の認証は期限が切れるまで引き続き使用できます。",
++    "remoteRenewalFailed": "更新がサービスに到達できなかったか、正常に完了しませんでした。Likeni Browser が自動的に再試行します。現在の認証は期限が切れるまで引き続き使用できます。",
+     "remoteRejected": "サーバーが認証を拒否しました。サーバーを確認するか、新しいペアリングリンクを使用してください。",
+     "remoteExpired": "認証の有効期限が切れました。新しいペアリングリンクを使用して再接続してください。",
+-    "remoteUnconfirmed": "最後に確認された認証は期限切れですが、更新が成功している可能性があります。BrowserSkill は保留中の更新を再試行しています。この状態が続く場合はサーバーを確認してください。",
++    "remoteUnconfirmed": "最後に確認された認証は期限切れですが、更新が成功している可能性があります。Likeni Browser は保留中の更新を再試行しています。この状態が続く場合はサーバーを確認してください。",
+     "connectionSettings": "接続設定",
+     "connectionMode": "接続方式",
+     "connectionLocal": "ローカル",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "手順をコピーするには、このブラウザプロファイルを bsk に接続してください。",
+       "copyButton": "指示をコピー",
+       "copyFailed": "手順をコピーできませんでした。もう一度お試しください。",
+-      "promptTemplate": "このタスクでは、ブラウザ {{name}}（インスタンス ID: {{instanceId}}）の BrowserSkill を使用してください。このタスクの新しいセッションを開始するたびに、利用するインターフェースに応じて次のいずれかを実行してください:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nDeepSeek Harness ではツールを呼び出し、CLI コマンドを別途実行しないでください。\nこのインスタンスが未接続の場合は、作業を止め、このプロファイルの再接続を私に依頼してください。--browser / browser を省略したり、別のインスタンスに切り替えたりしないでください。",
++      "promptTemplate": "このタスクでは、ブラウザ {{name}}（インスタンス ID: {{instanceId}}）の Likeni Browser を使用してください。このタスクの新しいセッションを開始するたびに、利用するインターフェースに応じて次のいずれかを実行してください:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nDeepSeek Harness ではツールを呼び出し、CLI コマンドを別途実行しないでください。\nこのインスタンスが未接続の場合は、作業を止め、このプロファイルの再接続を私に依頼してください。--browser / browser を省略したり、別のインスタンスに切り替えたりしないでください。",
+       "title": "現在のブラウザ",
+       "unnamed": "名前のないブラウザ"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "サービスのプロトコル：{{actual}}。拡張機能には {{required}} 以降の互換プロトコルが必要です。",
+       "version": "現在実行中：bsk {{version}}",
+       "notificationMessage": "ブラウザータスクを実行できません。ブラウザーサービスを実行しているコンピューターで bsk を更新し、実行中のサービスも更新されていることを確認してください。",
+-      "toolbarTitle": "BrowserSkill：bsk ブラウザーサービスの更新が必要です",
++      "toolbarTitle": "Likeni Browser：bsk ブラウザーサービスの更新が必要です",
+       "notificationButton": "更新手順を見る"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "{{count}} 秒後にリクエストは期限切れになります",
+     "deny": "拒否",
+     "allow": "許可",
+-    "notificationTitle": "BrowserSkill:エージェントがタブの借用を希望しています",
++    "notificationTitle": "Likeni Browser:エージェントがタブの借用を希望しています",
+     "notificationBody": "ブラウザ内の「{{tabTitle}}」の借用を承認または拒否してください。"
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "折りたたむ",
+     "expand": "展開する",
+     "dragHandle": "ドラッグして移動",
+-    "notificationTitle": "BrowserSkill:エージェントがあなたの助けを必要としています"
++    "notificationTitle": "Likeni Browser:エージェントがあなたの助けを必要としています"
+   },
+   "recordOverlay": {
+     "recording": "操作を記録しています",
+@@ -324,8 +324,8 @@
+     "partialLabel": "一部の履歴",
+     "partialDescription": "記録は {{time}} に開始しました。一時停止していた期間は記録されていません。以下のタイムラインをご確認ください。",
+     "inputRedacted": "入力内容は非表示です",
+-    "empty": "まだ記録されたタスクはありません。今後の BrowserSkill の操作がここに表示されます。",
+-    "disconnected": "ローカルサービスが切断されています。BrowserSkill サービスを起動してから再試行してください。既存の履歴はこのコンピューターに残っています。",
++    "empty": "まだ記録されたタスクはありません。今後の Likeni Browser の操作がここに表示されます。",
++    "disconnected": "ローカルサービスが切断されています。Likeni Browser サービスを起動してから再試行してください。既存の履歴はこのコンピューターに残っています。",
+     "unsupported": "このローカルサービスは操作監査に対応していません。bsk を更新してから再試行してください。",
+     "requestFailed": "監査履歴を読み込みまたは保存できませんでした。ローカルストレージとタスクの状態を確認するか、タスク終了後にもう一度お試しください。",
+     "privacyShort": "ローカルに 30 日間保存されます。入力内容は非表示です。",
+@@ -419,7 +419,7 @@
+     "disconnected": "デバッグを開始するには、ブラウザを接続してください。",
+     "emptyTitle": "デバッグタスクから始めましょう",
+     "emptyHelp": "対象のサイトと問題をエージェントに伝えてください。エージェントがタスクを作成し、収集を開始できます。",
+-    "prompt": "BrowserSkill のウェブサイトデバッグを使ってください。ページを開いて問題を再現する前に収集を開始し、リクエスト、レスポンス、コンソール、ページの状況を記録してください。記録した証拠を使って調査し、最後に収集を停止して、私が確認できるように結果をエクスポートしてください。",
++    "prompt": "Likeni Browser のウェブサイトデバッグを使ってください。ページを開いて問題を再現する前に収集を開始し、リクエスト、レスポンス、コンソール、ページの状況を記録してください。記録した証拠を使って調査し、最後に収集を停止して、私が確認できるように結果をエクスポートしてください。",
+     "copyPrompt": "エージェントへの指示をコピー",
+     "copied": "コピーしました",
+     "copyFailed": "コピーできませんでした。もう一度お試しください。",
+diff --git a/packages/i18n/src/locales/ko-KR/extension.json b/packages/i18n/src/locales/ko-KR/extension.json
+index b553811..b9672e8 100644
+--- a/packages/i18n/src/locales/ko-KR/extension.json
++++ b/packages/i18n/src/locales/ko-KR/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "이전 Daemon에 연결되었습니다(프로토콜 v{{cliProtocol}}). 자동화 설정을 완전히 지원하려면 CLI와 Daemon을 업데이트하세요.",
+     "brandCategory": "브라우저 자동화",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "연결되지 않음",
+       "connecting": "연결 중…",
+@@ -35,8 +35,8 @@
+       "disabled": "연결 꺼짐"
+     },
+     "stateDetail": {
+-      "disconnected": "BrowserSkill을 열어 연결하세요.",
+-      "connecting": "BrowserSkill에 연결 중…",
++      "disconnected": "Likeni Browser을 열어 연결하세요.",
++      "connecting": "Likeni Browser에 연결 중…",
+       "connected": "자동화 작업을 수행할 준비가 되었습니다.",
+       "version_skew": "프로토콜 버전이 다릅니다. 업그레이드해 주세요."
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "업그레이드 가능",
+       "disabled": "꺼짐"
+     },
+-    "connectionToggleTitle": "BrowserSkill 연결",
++    "connectionToggleTitle": "Likeni Browser 연결",
+     "controlHintsToggleTitle": "제어 표시",
+     "controlHintsToggleHint": "에이전트가 페이지를 제어하는 동안 상태 표시와 주황색 테두리를 표시합니다.",
+     "controlHintsInfoLabel": "제어 표시에 관하여",
+@@ -83,7 +83,7 @@
+       "title": "브라우저 이름",
+       "placeholder": "예: 업무 프로필",
+       "save": "저장",
+-      "hint": "에이전트에게 브라우저를 지정할 때 사용할 고유한 이름을 입력하세요. 저장하면 BrowserSkill이 잠시 다시 연결됩니다.",
++      "hint": "에이전트에게 브라우저를 지정할 때 사용할 고유한 이름을 입력하세요. 저장하면 Likeni Browser이 잠시 다시 연결됩니다.",
+       "busyHint": "활성 브라우저 작업을 마친 후 이 이름을 변경하세요.",
+       "instanceIdError": "8자리 16진수 인스턴스 ID 형식이 아닌 이름을 선택하세요.",
+       "edit": "브라우저 이름 변경",
+@@ -100,7 +100,7 @@
+       "copyButton": "기록 지침 복사",
+       "copied": "복사됨",
+       "hintDisconnected": "연결 후 사용할 수 있습니다",
+-      "promptTemplate": "BrowserSkill의 `bsk` CLI를 사용해 지금부터 제가 수행할 브라우저 작업을 기록하세요.\n\n단계:\n1. 다음을 실행하세요: {{command}}\n2. 기록이 시작됐다고 알려주면, 열린 창에서 제가 직접 작업하겠습니다.\n3. 제가 완료를 누른 후 생성된 `./trace` 번들(`trace.json` + `states/`)을 읽고 제가 수행한 작업을 요약하세요."
++      "promptTemplate": "Likeni Browser의 `bsk` CLI를 사용해 지금부터 제가 수행할 브라우저 작업을 기록하세요.\n\n단계:\n1. 다음을 실행하세요: {{command}}\n2. 기록이 시작됐다고 알려주면, 열린 창에서 제가 직접 작업하겠습니다.\n3. 제가 완료를 누른 후 생성된 `./trace` 번들(`trace.json` + `states/`)을 읽고 제가 수행한 작업을 요약하세요."
+     },
+     "interaction": {
+       "title": "자동화 설정",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "지침을 복사하려면 이 브라우저 프로필을 bsk에 연결하세요.",
+       "copyButton": "지침 복사",
+       "copyFailed": "지침을 복사하지 못했습니다. 다시 시도해 주세요.",
+-      "promptTemplate": "이 작업에는 브라우저 {{name}}(인스턴스 ID: {{instanceId}})의 BrowserSkill을 사용하세요. 이 작업의 새 세션을 시작할 때마다 해당 인터페이스를 사용하세요:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nDeepSeek Harness에서는 CLI 명령을 별도로 실행하지 말고 도구 호출을 사용하세요.\n이 인스턴스가 연결되어 있지 않으면 중단하고 이 프로필을 다시 연결해 달라고 요청하세요. --browser / browser를 생략하거나 다른 인스턴스로 전환하지 마세요.",
++      "promptTemplate": "이 작업에는 브라우저 {{name}}(인스턴스 ID: {{instanceId}})의 Likeni Browser을 사용하세요. 이 작업의 새 세션을 시작할 때마다 해당 인터페이스를 사용하세요:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nDeepSeek Harness에서는 CLI 명령을 별도로 실행하지 말고 도구 호출을 사용하세요.\n이 인스턴스가 연결되어 있지 않으면 중단하고 이 프로필을 다시 연결해 달라고 요청하세요. --browser / browser를 생략하거나 다른 인스턴스로 전환하지 마세요.",
+       "title": "현재 브라우저",
+       "unnamed": "이름 없는 브라우저"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "서비스 프로토콜: {{actual}}. 확장 프로그램에는 {{required}} 이상의 호환 프로토콜이 필요합니다.",
+       "version": "현재 실행 중: bsk {{version}}",
+       "notificationMessage": "브라우저 작업을 사용할 수 없습니다. 브라우저 서비스가 실행 중인 컴퓨터에서 bsk를 업데이트하고 실행 중인 서비스도 업데이트되었는지 확인하세요.",
+-      "toolbarTitle": "BrowserSkill: bsk 브라우저 서비스 업데이트 필요",
++      "toolbarTitle": "Likeni Browser: bsk 브라우저 서비스 업데이트 필요",
+       "notificationButton": "업데이트 방법 보기"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "{{count}}초 후 요청이 만료됩니다",
+     "deny": "거절",
+     "allow": "허용",
+-    "notificationTitle": "BrowserSkill: 에이전트가 탭 사용을 요청했습니다",
++    "notificationTitle": "Likeni Browser: 에이전트가 탭 사용을 요청했습니다",
+     "notificationBody": "브라우저에서 \"{{tabTitle}}\" 탭 사용 요청을 허용하거나 거절하세요."
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "접기",
+     "expand": "펼치기",
+     "dragHandle": "드래그하여 이동",
+-    "notificationTitle": "BrowserSkill: 에이전트가 도움을 요청했습니다"
++    "notificationTitle": "Likeni Browser: 에이전트가 도움을 요청했습니다"
+   },
+   "recordOverlay": {
+     "recording": "작업 기록 중",
+@@ -324,8 +324,8 @@
+     "partialLabel": "일부 기록",
+     "partialDescription": "{{time}}부터 기록했습니다. 일시 중지된 구간은 기록되지 않았습니다. 아래 타임라인을 확인하세요.",
+     "inputRedacted": "입력 내용 숨김",
+-    "empty": "아직 기록된 작업이 없습니다. 이후 BrowserSkill 작업이 여기에 표시됩니다.",
+-    "disconnected": "로컬 서비스에 연결되지 않았습니다. BrowserSkill 서비스를 시작한 후 다시 시도하세요. 기존 기록은 컴퓨터에 보관됩니다.",
++    "empty": "아직 기록된 작업이 없습니다. 이후 Likeni Browser 작업이 여기에 표시됩니다.",
++    "disconnected": "로컬 서비스에 연결되지 않았습니다. Likeni Browser 서비스를 시작한 후 다시 시도하세요. 기존 기록은 컴퓨터에 보관됩니다.",
+     "unsupported": "현재 로컬 서비스는 작업 감사를 지원하지 않습니다. bsk를 업데이트하세요.",
+     "requestFailed": "감사 기록을 읽거나 저장할 수 없습니다. 로컬 저장소와 작업 상태를 확인한 후 다시 시도하세요.",
+     "privacyShort": "로컬에 30일 동안 보관합니다. 입력 내용은 숨겨집니다.",
+@@ -419,7 +419,7 @@
+     "disconnected": "브라우저 연결 후 디버깅을 시작하세요.",
+     "emptyTitle": "디버깅 작업으로 시작하세요",
+     "emptyHelp": "에이전트에게 웹사이트와 문제를 알려주면 작업을 만들고 수집을 시작합니다.",
+-    "prompt": "BrowserSkill 웹사이트 디버깅으로 페이지 방문과 문제 재현 전에 수집을 시작하세요. 요청, 응답, Console, 페이지 문맥을 기록하고 증거를 바탕으로 조사하세요. 수집을 중지하고 결과를 내보내 제가 확인할 수 있게 해주세요.",
++    "prompt": "Likeni Browser 웹사이트 디버깅으로 페이지 방문과 문제 재현 전에 수집을 시작하세요. 요청, 응답, Console, 페이지 문맥을 기록하고 증거를 바탕으로 조사하세요. 수집을 중지하고 결과를 내보내 제가 확인할 수 있게 해주세요.",
+     "copyPrompt": "에이전트 지시 복사",
+     "copied": "복사됨",
+     "copyFailed": "복사에 실패했습니다. 다시 시도하세요.",
+diff --git a/packages/i18n/src/locales/pt-BR/extension.json b/packages/i18n/src/locales/pt-BR/extension.json
+index 40ab966..2cc2549 100644
+--- a/packages/i18n/src/locales/pt-BR/extension.json
++++ b/packages/i18n/src/locales/pt-BR/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "Conectado a um daemon mais antigo (protocolo v{{cliProtocol}}). Atualize a CLI e o daemon para ter suporte completo às configurações de automação.",
+     "brandCategory": "Automação do navegador",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "Desconectado",
+       "connecting": "Conectando…",
+@@ -35,8 +35,8 @@
+       "disabled": "Conexão desativada"
+     },
+     "stateDetail": {
+-      "disconnected": "Abra o BrowserSkill para conectar.",
+-      "connecting": "Conectando ao BrowserSkill…",
++      "disconnected": "Abra o Likeni Browser para conectar.",
++      "connecting": "Conectando ao Likeni Browser…",
+       "connected": "Pronto para tarefas de automação.",
+       "version_skew": "As versões do protocolo são diferentes. Atualize, por favor."
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "Atualizável",
+       "disabled": "Desativado"
+     },
+-    "connectionToggleTitle": "Conexão do BrowserSkill",
++    "connectionToggleTitle": "Conexão do Likeni Browser",
+     "controlHintsToggleTitle": "Indicadores de controle",
+     "controlHintsToggleHint": "Mostra o indicador de status e o brilho laranja enquanto o agente controla uma página.",
+     "controlHintsInfoLabel": "Sobre os indicadores de controle",
+@@ -83,7 +83,7 @@
+       "title": "Nome do navegador",
+       "placeholder": "ex.: Perfil de trabalho",
+       "save": "Salvar",
+-      "hint": "Use um nome exclusivo para indicar este navegador ao seu agente. Ao salvar, o BrowserSkill se reconecta brevemente.",
++      "hint": "Use um nome exclusivo para indicar este navegador ao seu agente. Ao salvar, o Likeni Browser se reconecta brevemente.",
+       "busyHint": "Aguarde a conclusão das tarefas ativas do navegador antes de alterar este nome.",
+       "instanceIdError": "Escolha um nome que não tenha o formato de um ID de instância hexadecimal de 8 caracteres.",
+       "edit": "Renomear navegador",
+@@ -100,7 +100,7 @@
+       "copyButton": "Copiar instruções de gravação",
+       "copied": "Copiado",
+       "hintDisconnected": "Disponível após conectar",
+-      "promptTemplate": "Use a CLI `bsk` do BrowserSkill para gravar as ações do navegador que estou prestes a demonstrar.\n\nEtapas:\n1. Execute: {{command}}\n2. Assim que você confirmar que foi iniciado, eu mesmo vou operar na janela aberta.\n3. Depois que eu clicar em Concluir, leia o pacote `./trace` gerado (`trace.json` + `states/`) e resuma o que eu fiz."
++      "promptTemplate": "Use a CLI `bsk` do Likeni Browser para gravar as ações do navegador que estou prestes a demonstrar.\n\nEtapas:\n1. Execute: {{command}}\n2. Assim que você confirmar que foi iniciado, eu mesmo vou operar na janela aberta.\n3. Depois que eu clicar em Concluir, leia o pacote `./trace` gerado (`trace.json` + `states/`) e resuma o que eu fiz."
+     },
+     "interaction": {
+       "title": "Configurações de automação",
+@@ -121,13 +121,13 @@
+     "remoteError": "O pareamento não foi concluído. Verifique a conexão com o servidor ou tente um novo link de pareamento.",
+     "remoteNeedsAttention": "Requer atenção",
+     "remoteUnknown": "Configurações de conexão indisponíveis",
+-    "remoteStorageError": "Não foi possível ler as configurações de conexão. O BrowserSkill tentará novamente. Você também pode selecionar explicitamente o daemon local para recuperar.",
++    "remoteStorageError": "Não foi possível ler as configurações de conexão. O Likeni Browser tentará novamente. Você também pode selecionar explicitamente o daemon local para recuperar.",
+     "remoteExpires": "A autorização expira: {{date}}",
+     "remoteRenewing": "Renovando a autorização do navegador…",
+-    "remoteRenewalFailed": "A renovação não conseguiu alcançar o serviço ou não foi concluída com sucesso. O BrowserSkill tentará novamente; a autorização atual continua utilizável até expirar.",
++    "remoteRenewalFailed": "A renovação não conseguiu alcançar o serviço ou não foi concluída com sucesso. O Likeni Browser tentará novamente; a autorização atual continua utilizável até expirar.",
+     "remoteRejected": "O servidor rejeitou a autorização. Verifique o servidor ou use um novo link de pareamento.",
+     "remoteExpired": "A autorização expirou. Use um novo link de pareamento para reconectar.",
+-    "remoteUnconfirmed": "A última autorização confirmada expirou, mas uma renovação pode ter sido bem-sucedida. O BrowserSkill está tentando novamente a renovação pendente; verifique o servidor se isso continuar.",
++    "remoteUnconfirmed": "A última autorização confirmada expirou, mas uma renovação pode ter sido bem-sucedida. O Likeni Browser está tentando novamente a renovação pendente; verifique o servidor se isso continuar.",
+     "connectionSettings": "Configurações de conexão",
+     "connectionMode": "Modo de conexão",
+     "connectionLocal": "Local",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "Conecte este perfil do navegador ao bsk para copiar as instruções.",
+       "copyButton": "Copiar instruções",
+       "copyFailed": "Não foi possível copiar as instruções. Tente novamente.",
+-      "promptTemplate": "Para esta tarefa, use o BrowserSkill no navegador {{name}} (ID da instância: {{instanceId}}). Inicie cada nova sessão desta tarefa com a interface apropriada:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nNo DeepSeek Harness, chame a ferramenta sem executar o comando CLI separadamente.\nSe esta instância não estiver conectada, pare e peça que eu reconecte este perfil. Não omita --browser / browser nem mude para outra instância.",
++      "promptTemplate": "Para esta tarefa, use o Likeni Browser no navegador {{name}} (ID da instância: {{instanceId}}). Inicie cada nova sessão desta tarefa com a interface apropriada:\nCLI: {{command}}\nDeepSeek Harness: {{toolCall}}\nNo DeepSeek Harness, chame a ferramenta sem executar o comando CLI separadamente.\nSe esta instância não estiver conectada, pare e peça que eu reconecte este perfil. Não omita --browser / browser nem mude para outra instância.",
+       "title": "Navegador atual",
+       "unnamed": "Navegador sem nome"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "Protocolo do serviço: {{actual}}. A extensão requer {{required}} ou um protocolo compatível mais recente.",
+       "version": "Em execução: bsk {{version}}",
+       "notificationMessage": "As tarefas do navegador estão indisponíveis. Atualize o bsk no computador que executa o serviço de navegador e verifique se o serviço em execução também foi atualizado.",
+-      "toolbarTitle": "BrowserSkill: atualize o serviço de navegador bsk",
++      "toolbarTitle": "Likeni Browser: atualize o serviço de navegador bsk",
+       "notificationButton": "Ver como atualizar"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "A solicitação expira em {{count}} s",
+     "deny": "Negar",
+     "allow": "Permitir",
+-    "notificationTitle": "BrowserSkill: o agente quer tomar uma guia emprestada",
++    "notificationTitle": "Likeni Browser: o agente quer tomar uma guia emprestada",
+     "notificationBody": "Aprove ou negue o empréstimo de “{{tabTitle}}” no seu navegador."
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "Recolher",
+     "expand": "Expandir",
+     "dragHandle": "Arraste para mover",
+-    "notificationTitle": "BrowserSkill: o agente precisa da sua ajuda"
++    "notificationTitle": "Likeni Browser: o agente precisa da sua ajuda"
+   },
+   "recordOverlay": {
+     "recording": "Gravando suas ações",
+@@ -324,8 +324,8 @@
+     "partialLabel": "Histórico parcial",
+     "partialDescription": "A gravação começou às {{time}}. Os intervalos pausados não foram registrados; veja a linha do tempo abaixo.",
+     "inputRedacted": "Conteúdo de entrada oculto",
+-    "empty": "Nenhuma tarefa registrada ainda. Futuras operações do BrowserSkill aparecerão aqui.",
+-    "disconnected": "O serviço local está desconectado. Inicie o serviço BrowserSkill e tente novamente. O histórico existente permanece no seu computador.",
++    "empty": "Nenhuma tarefa registrada ainda. Futuras operações do Likeni Browser aparecerão aqui.",
++    "disconnected": "O serviço local está desconectado. Inicie o serviço Likeni Browser e tente novamente. O histórico existente permanece no seu computador.",
+     "unsupported": "Este serviço local não oferece suporte à auditoria de operações. Atualize o bsk e tente novamente.",
+     "requestFailed": "Não foi possível ler ou salvar o histórico de auditoria. Verifique o armazenamento local e a disponibilidade da tarefa, ou tente novamente após a conclusão da tarefa.",
+     "privacyShort": "Salvo localmente por 30 dias. O conteúdo de entrada está oculto.",
+@@ -419,7 +419,7 @@
+     "disconnected": "Conecte o navegador para iniciar a depuração.",
+     "emptyTitle": "Comece com uma tarefa de depuração",
+     "emptyHelp": "Informe ao agente o site e o problema. Ele pode criar uma tarefa e iniciar a captura.",
+-    "prompt": "Use a depuração de sites do BrowserSkill. Inicie a captura antes de abrir a página e reproduzir o problema. Registre requisições, respostas, console e contexto da página; investigue com base nas evidências. Encerre a captura e exporte os resultados para que eu possa revisá-los.",
++    "prompt": "Use a depuração de sites do Likeni Browser. Inicie a captura antes de abrir a página e reproduzir o problema. Registre requisições, respostas, console e contexto da página; investigue com base nas evidências. Encerre a captura e exporte os resultados para que eu possa revisá-los.",
+     "copyPrompt": "Copiar instruções para o agente",
+     "copied": "Copiado",
+     "copyFailed": "Não foi possível copiar. Tente novamente.",
+diff --git a/packages/i18n/src/locales/zh-CN/extension.json b/packages/i18n/src/locales/zh-CN/extension.json
+index 4e5c20c..f138ea5 100644
+--- a/packages/i18n/src/locales/zh-CN/extension.json
++++ b/packages/i18n/src/locales/zh-CN/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "已连接到旧版 Daemon（协议 v{{cliProtocol}}）。部分自动化设置需要更新 CLI 和 Daemon 才能完整生效。",
+     "brandCategory": "Browser Automation",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "未连接",
+       "connecting": "连接中…",
+@@ -35,8 +35,8 @@
+       "disabled": "连接已关闭"
+     },
+     "stateDetail": {
+-      "disconnected": "请先打开 BrowserSkill。",
+-      "connecting": "正在连接 BrowserSkill…",
++      "disconnected": "请先打开 Likeni Browser。",
++      "connecting": "正在连接 Likeni Browser…",
+       "connected": "可接收自动化任务。",
+       "version_skew": "协议版本不同，请及时升级。"
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "可升级",
+       "disabled": "Off"
+     },
+-    "connectionToggleTitle": "BrowserSkill 连接",
++    "connectionToggleTitle": "Likeni Browser 连接",
+     "controlHintsToggleTitle": "控制提示",
+     "controlHintsToggleHint": "Agent 控制页面时显示提示条和橙色闪光。",
+     "controlHintsInfoLabel": "控制提示说明",
+@@ -83,7 +83,7 @@
+       "title": "浏览器名称",
+       "placeholder": "例如：工作账号",
+       "save": "保存",
+-      "hint": "使用唯一名称，方便向 Agent 指定浏览器。保存时 BrowserSkill 会短暂重连。",
++      "hint": "使用唯一名称，方便向 Agent 指定浏览器。保存时 Likeni Browser 会短暂重连。",
+       "busyHint": "当前浏览器有任务运行，任务结束后可修改名称。",
+       "instanceIdError": "名称不能使用 8 位十六进制实例 ID 格式。",
+       "edit": "修改浏览器名称",
+@@ -100,7 +100,7 @@
+       "copyButton": "复制录制指令",
+       "copied": "已复制",
+       "hintDisconnected": "连接后可用",
+-      "promptTemplate": "用 BrowserSkill 的 `bsk` CLI 录制我接下来的浏览器操作。\n\n步骤：\n1. 执行：{{command}}\n2. 你确认已开始后，我会在打开的窗口里自己操作。\n3. 我点“结束”后，读取写出的 `./trace` 目录包（`trace.json` + `states/`），总结我做了什么。"
++      "promptTemplate": "用 Likeni Browser 的 `bsk` CLI 录制我接下来的浏览器操作。\n\n步骤：\n1. 执行：{{command}}\n2. 你确认已开始后，我会在打开的窗口里自己操作。\n3. 我点“结束”后，读取写出的 `./trace` 目录包（`trace.json` + `states/`），总结我做了什么。"
+     },
+     "interaction": {
+       "title": "自动化设置",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "将此浏览器个人资料连接到 bsk 后即可复制指令。",
+       "copyButton": "复制指令",
+       "copyFailed": "复制指令失败，请重试。",
+-      "promptTemplate": "本次任务使用 BrowserSkill 的浏览器 {{name}}（实例 ID：{{instanceId}}）。为本次任务创建每个新会话时，请使用对应接口：\nCLI：{{command}}\nDeepSeek Harness：{{toolCall}}\n在 DeepSeek Harness 中请使用工具调用，不要另行执行 CLI 命令。\n如果此实例未连接，请停止并让我重新连接此 Profile。不要省略 --browser / browser，也不要切换到其他实例。",
++      "promptTemplate": "本次任务使用 Likeni Browser 的浏览器 {{name}}（实例 ID：{{instanceId}}）。为本次任务创建每个新会话时，请使用对应接口：\nCLI：{{command}}\nDeepSeek Harness：{{toolCall}}\n在 DeepSeek Harness 中请使用工具调用，不要另行执行 CLI 命令。\n如果此实例未连接，请停止并让我重新连接此 Profile。不要省略 --browser / browser，也不要切换到其他实例。",
+       "title": "当前浏览器",
+       "unnamed": "未命名浏览器"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "服务协议：{{actual}}；扩展要求：{{required}} 或更新的兼容协议。",
+       "version": "当前运行：bsk {{version}}",
+       "notificationMessage": "浏览器任务暂不可用。请在运行 bsk 浏览器服务的电脑上升级 bsk，并确认正在运行的服务也已更新。",
+-      "toolbarTitle": "BrowserSkill：需要升级 bsk 浏览器服务",
++      "toolbarTitle": "Likeni Browser：需要升级 bsk 浏览器服务",
+       "notificationButton": "查看升级步骤"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "{{count}} 秒后自动拒绝",
+     "deny": "拒绝",
+     "allow": "允许",
+-    "notificationTitle": "BrowserSkill：Agent 请求借用标签页",
++    "notificationTitle": "Likeni Browser：Agent 请求借用标签页",
+     "notificationBody": "请在浏览器中允许或拒绝对「{{tabTitle}}」的借用。"
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "折叠",
+     "expand": "展开",
+     "dragHandle": "拖动以移动",
+-    "notificationTitle": "BrowserSkill：Agent 需要你的帮助"
++    "notificationTitle": "Likeni Browser：Agent 需要你的帮助"
+   },
+   "recordOverlay": {
+     "recording": "正在录制你的操作",
+@@ -324,8 +324,8 @@
+     "partialLabel": "部分记录",
+     "partialDescription": "本次审计从 {{time}} 开始。中途暂停的时间段未记录，具体位置见下方时间线。",
+     "inputRedacted": "输入内容已隐藏",
+-    "empty": "还没有任务记录。后续通过 BrowserSkill 执行的操作会显示在这里。",
+-    "disconnected": "本地服务未连接。启动 BrowserSkill 本地服务后重试，已有记录仍保存在电脑上。",
++    "empty": "还没有任务记录。后续通过 Likeni Browser 执行的操作会显示在这里。",
++    "disconnected": "本地服务未连接。启动 Likeni Browser 本地服务后重试，已有记录仍保存在电脑上。",
+     "unsupported": "当前本地服务尚不支持操作审计，请更新 bsk 后重试。",
+     "requestFailed": "无法读取或保存审计记录。请检查本地存储，确认任务仍存在且未在执行后重试。",
+     "privacyShort": "仅保存在本机，默认保留 30 天。输入内容已隐藏。",
+@@ -419,7 +419,7 @@
+     "disconnected": "等待浏览器连接后开启调试。",
+     "emptyTitle": "从一个调试任务开始",
+     "emptyHelp": "把网站地址和遇到的问题告诉 Agent，它会建立任务并开启采集。",
+-    "prompt": "请使用 BrowserSkill 开启网站调试，在访问页面和复现问题前开始采集。记录请求、响应、Console 和页面上下文，结合证据分析问题。结束后停止采集，导出调试结果供我查看。",
++    "prompt": "请使用 Likeni Browser 开启网站调试，在访问页面和复现问题前开始采集。记录请求、响应、Console 和页面上下文，结合证据分析问题。结束后停止采集，导出调试结果供我查看。",
+     "copyPrompt": "复制给 Agent 的指令",
+     "copied": "已复制",
+     "copyFailed": "复制失败，请重试。",
+diff --git a/packages/i18n/src/locales/zh-TW/extension.json b/packages/i18n/src/locales/zh-TW/extension.json
+index ef4632c..02ade79 100644
+--- a/packages/i18n/src/locales/zh-TW/extension.json
++++ b/packages/i18n/src/locales/zh-TW/extension.json
+@@ -26,7 +26,7 @@
+   "popup": {
+     "interactionCompatibilityWarning": "已連線至舊版 Daemon（通訊協定 v{{cliProtocol}}）。部分自動化設定需要更新 CLI 和 Daemon 才能完整生效。",
+     "brandCategory": "Browser Automation",
+-    "brandName": "BrowserSkill",
++    "brandName": "Likeni Browser",
+     "stateLabel": {
+       "disconnected": "未連線",
+       "connecting": "連線中…",
+@@ -35,8 +35,8 @@
+       "disabled": "連線已關閉"
+     },
+     "stateDetail": {
+-      "disconnected": "請先開啟 BrowserSkill。",
+-      "connecting": "正在連線 BrowserSkill…",
++      "disconnected": "請先開啟 Likeni Browser。",
++      "connecting": "正在連線 Likeni Browser…",
+       "connected": "可接收自動化工作。",
+       "version_skew": "通訊協定版本不同，請盡快升級。"
+     },
+@@ -47,7 +47,7 @@
+       "version_skew": "可升級",
+       "disabled": "Off"
+     },
+-    "connectionToggleTitle": "BrowserSkill 連線",
++    "connectionToggleTitle": "Likeni Browser 連線",
+     "controlHintsToggleTitle": "控制提示",
+     "controlHintsToggleHint": "Agent 控制頁面時顯示提示條和橙色閃光。",
+     "controlHintsInfoLabel": "控制提示說明",
+@@ -83,7 +83,7 @@
+       "title": "瀏覽器名稱",
+       "placeholder": "例如：工作帳號",
+       "save": "儲存",
+-      "hint": "請使用唯一名稱，方便向 Agent 指定瀏覽器。儲存時 BrowserSkill 會短暫重新連線。",
++      "hint": "請使用唯一名稱，方便向 Agent 指定瀏覽器。儲存時 Likeni Browser 會短暫重新連線。",
+       "busyHint": "目前瀏覽器有任務執行中，任務結束後即可修改名稱。",
+       "instanceIdError": "名稱不能使用 8 位十六進位執行個體 ID 格式。",
+       "edit": "修改瀏覽器名稱",
+@@ -100,7 +100,7 @@
+       "copyButton": "複製錄製指令",
+       "copied": "已複製",
+       "hintDisconnected": "連線後可用",
+-      "promptTemplate": "用 BrowserSkill 的 `bsk` CLI 錄製我接下來的瀏覽器操作。\n\n步驟：\n1. 執行：{{command}}\n2. 你確認已開始後，我會在開啟的視窗裡自行操作。\n3. 我按下「完成」後，讀取寫出的 `./trace` 目錄套件（`trace.json` + `states/`），總結我做了什麼。"
++      "promptTemplate": "用 Likeni Browser 的 `bsk` CLI 錄製我接下來的瀏覽器操作。\n\n步驟：\n1. 執行：{{command}}\n2. 你確認已開始後，我會在開啟的視窗裡自行操作。\n3. 我按下「完成」後，讀取寫出的 `./trace` 目錄套件（`trace.json` + `states/`），總結我做了什麼。"
+     },
+     "interaction": {
+       "title": "自動化設定",
+@@ -154,7 +154,7 @@
+       "unavailableHint": "將此瀏覽器設定檔連線到 bsk 後即可複製指令。",
+       "copyButton": "複製指令",
+       "copyFailed": "無法複製指令，請再試一次。",
+-      "promptTemplate": "本次工作使用 BrowserSkill 的瀏覽器 {{name}}（實例 ID：{{instanceId}}）。每次為本工作建立新工作階段時，請依使用的介面執行：\nCLI：{{command}}\nDeepSeek Harness：{{toolCall}}\n使用 DeepSeek Harness 時，請呼叫上述工具，不要另外執行 CLI 指令。\n若此實例未連線，請停止並要求我重新連線此設定檔。請勿省略 --browser / browser，也不要切換至其他實例。",
++      "promptTemplate": "本次工作使用 Likeni Browser 的瀏覽器 {{name}}（實例 ID：{{instanceId}}）。每次為本工作建立新工作階段時，請依使用的介面執行：\nCLI：{{command}}\nDeepSeek Harness：{{toolCall}}\n使用 DeepSeek Harness 時，請呼叫上述工具，不要另外執行 CLI 指令。\n若此實例未連線，請停止並要求我重新連線此設定檔。請勿省略 --browser / browser，也不要切換至其他實例。",
+       "title": "目前瀏覽器",
+       "unnamed": "未命名瀏覽器"
+     },
+@@ -169,7 +169,7 @@
+       "protocols": "服務協定：{{actual}}；擴充功能要求：{{required}} 或更新的相容協定。",
+       "version": "目前執行：bsk {{version}}",
+       "notificationMessage": "暫時無法執行瀏覽器任務。請在執行 bsk 瀏覽器服務的電腦上升級 bsk，並確認正在執行的服務也已更新。",
+-      "toolbarTitle": "BrowserSkill：需要升級 bsk 瀏覽器服務",
++      "toolbarTitle": "Likeni Browser：需要升級 bsk 瀏覽器服務",
+       "notificationButton": "查看升級步驟"
+     },
+     "localAuth": {
+@@ -229,7 +229,7 @@
+     "autoDeny": "{{count}} 秒後自動拒絕",
+     "deny": "拒絕",
+     "allow": "允許",
+-    "notificationTitle": "BrowserSkill：Agent 請求借用分頁",
++    "notificationTitle": "Likeni Browser：Agent 請求借用分頁",
+     "notificationBody": "請在瀏覽器中允許或拒絕對「{{tabTitle}}」的借用。"
+   },
+   "helpRequest": {
+@@ -242,7 +242,7 @@
+     "collapse": "摺疊",
+     "expand": "展開",
+     "dragHandle": "拖曳以移動",
+-    "notificationTitle": "BrowserSkill：Agent 需要你的協助"
++    "notificationTitle": "Likeni Browser：Agent 需要你的協助"
+   },
+   "recordOverlay": {
+     "recording": "正在錄製你的操作",
+@@ -324,8 +324,8 @@
+     "partialLabel": "部分記錄",
+     "partialDescription": "本次稽核從 {{time}} 開始。中途暫停的時間段未記錄，詳細位置請見下方時間軸。",
+     "inputRedacted": "輸入內容已隱藏",
+-    "empty": "尚無工作記錄。之後透過 BrowserSkill 執行的操作會顯示在這裡。",
+-    "disconnected": "本機服務未連線。啟動 BrowserSkill 本機服務後再試一次，既有記錄仍會儲存在電腦上。",
++    "empty": "尚無工作記錄。之後透過 Likeni Browser 執行的操作會顯示在這裡。",
++    "disconnected": "本機服務未連線。啟動 Likeni Browser 本機服務後再試一次，既有記錄仍會儲存在電腦上。",
+     "unsupported": "目前的本機服務尚不支援操作稽核，請更新 bsk 後再試一次。",
+     "requestFailed": "無法讀取或儲存稽核記錄。請檢查本機儲存空間，確認工作仍存在且未在執行後再試一次。",
+     "privacyShort": "僅儲存在本機，預設保留 30 天。輸入內容已隱藏。",
+@@ -419,7 +419,7 @@
+     "disconnected": "請先連線瀏覽器，再開始偵錯。",
+     "emptyTitle": "從一項偵錯工作開始",
+     "emptyHelp": "告訴 Agent 網站網址與遇到的問題，Agent 就能建立工作並開始擷取。",
+-    "prompt": "請使用 BrowserSkill 的網站偵錯功能。在開啟頁面並重現問題前先開始擷取，記錄請求、回應、主控台訊息與頁面情境，再依據證據調查問題。最後停止擷取並匯出結果，讓我檢視。",
++    "prompt": "請使用 Likeni Browser 的網站偵錯功能。在開啟頁面並重現問題前先開始擷取，記錄請求、回應、主控台訊息與頁面情境，再依據證據調查問題。最後停止擷取並匯出結果，讓我檢視。",
+     "copyPrompt": "複製 Agent 指令",
+     "copied": "已複製",
+     "copyFailed": "複製失敗，請再試一次。",
+diff --git a/apps/extension/src/tools/__tests__/shadow-retarget.test.ts b/apps/extension/src/tools/__tests__/shadow-retarget.test.ts
+new file mode 100644
+index 0000000..5d2d748
+--- /dev/null
++++ b/apps/extension/src/tools/__tests__/shadow-retarget.test.ts
+@@ -0,0 +1,92 @@
++// @vitest-environment happy-dom
++import { expect, it, vi } from "vitest";
++import type { CdpRunner } from "../shared";
++import { pointBelongsToTarget } from "../target-hit";
++
++it("accepts a retargeted shadow host only when its inner hit reaches the target", async () => {
++  const host = document.createElement("div");
++  document.body.append(host);
++  const root = host.attachShadow({ mode: "open" });
++  const target = document.createElement("button");
++  const child = document.createElement("span");
++  const overlay = document.createElement("div");
++  target.append(child);
++  root.append(target, overlay);
++  let hit: Element = child;
++  Object.defineProperty(root, "elementFromPoint", { value: () => hit });
++  const send = vi.fn(async (_tab: number, method: string, params?: object) => {
++    const p = params as { backendNodeId?: number; functionDeclaration?: string };
++    switch (method) {
++      case "Page.getLayoutMetrics":
++        return {
++          cssLayoutViewport: { clientWidth: 800, clientHeight: 600, pageX: 0, pageY: 0 },
++        };
++      case "DOM.getNodeForLocation":
++        return { backendNodeId: 20, frameId: "root" };
++      case "DOM.resolveNode":
++        return { object: { objectId: p.backendNodeId === 10 ? "target" : "host" } };
++      case "Runtime.callFunctionOn": {
++        const fn = new Function(`return (${p.functionDeclaration})`)() as (
++          this: Element,
++          hit: Element,
++          x: number,
++          y: number,
++        ) => boolean;
++        return { result: { value: fn.call(target, host, 50, 50) } };
++      }
++      default:
++        throw new Error(`Unexpected method ${method}`);
++    }
++  });
++  const cdp = { send } as unknown as CdpRunner;
++  const action = { cdpTarget: { tabId: 4 }, backendNodeId: 10, frameId: "root" };
++  expect(await pointBelongsToTarget(cdp, action, 50, 50, "test")).toBe(true);
++  hit = overlay;
++  expect(await pointBelongsToTarget(cdp, action, 50, 50, "test")).toBe(false);
++  host.remove();
++});
++
++it("checks slotted upload targets when CDP reports their shadow host", async () => {
++  const host = document.createElement("div");
++  document.body.append(host);
++  const root = host.attachShadow({ mode: "open" });
++  const slot = document.createElement("slot");
++  root.append(slot);
++  const target = document.createElement("button");
++  const child = document.createElement("span");
++  const overlay = document.createElement("div");
++  target.append(child);
++  host.append(target);
++  let hit: Element = child;
++  Object.defineProperty(root, "elementFromPoint", { value: () => hit });
++  const send = vi.fn(async (_tab: number, method: string, params?: object) => {
++    const p = params as { backendNodeId?: number; functionDeclaration?: string };
++    switch (method) {
++      case "Page.getLayoutMetrics":
++        return {
++          cssLayoutViewport: { clientWidth: 800, clientHeight: 600, pageX: 0, pageY: 0 },
++        };
++      case "DOM.getNodeForLocation":
++        return { backendNodeId: 20, frameId: "root" };
++      case "DOM.resolveNode":
++        return { object: { objectId: p.backendNodeId === 10 ? "target" : "host" } };
++      case "Runtime.callFunctionOn": {
++        const fn = new Function(`return (${p.functionDeclaration})`)() as (
++          this: Element,
++          hit: Element,
++          x: number,
++          y: number,
++        ) => boolean;
++        return { result: { value: fn.call(target, host, 50, 50) } };
++      }
++      default:
++        throw new Error(`Unexpected method ${method}`);
++    }
++  });
++  const cdp = { send } as unknown as CdpRunner;
++  const action = { cdpTarget: { tabId: 4 }, backendNodeId: 10, frameId: "root" };
++  expect(await pointBelongsToTarget(cdp, action, 50, 50, "test")).toBe(true);
++  hit = overlay;
++  expect(await pointBelongsToTarget(cdp, action, 50, 50, "test")).toBe(false);
++  host.remove();
++});

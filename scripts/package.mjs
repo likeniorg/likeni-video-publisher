@@ -1,0 +1,30 @@
+import {execFileSync} from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {crc32, deflateRawSync} from 'node:zlib';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const root=path.dirname(here);
+execFileSync(process.execPath,[path.join(here,'check-public.mjs')],{stdio:'inherit'});
+const files=execFileSync('git',['ls-files','-z'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
+if(!files.length) throw new Error('Review and stage public files before packaging.');
+const output=path.join(path.dirname(root),'likeni-video-publisher-public.zip');
+const local=[],central=[];
+let offset=0;
+for(const rel of files) {
+  const file=path.resolve(root,rel);
+  if(!file.startsWith(root+path.sep)) throw new Error('File outside repository.');
+  const data=fs.readFileSync(file), compressed=deflateRawSync(data), name=Buffer.from('likeni-video-publisher/'+rel), crc=crc32(data);
+  const head=Buffer.alloc(30);
+  head.writeUInt32LE(0x04034b50);head.writeUInt16LE(20,4);head.writeUInt16LE(0x800,6);head.writeUInt16LE(8,8);head.writeUInt16LE(33,12);
+  head.writeUInt32LE(crc,14);head.writeUInt32LE(compressed.length,18);head.writeUInt32LE(data.length,22);head.writeUInt16LE(name.length,26);
+  local.push(head,name,compressed);
+  const index=Buffer.alloc(46);
+  index.writeUInt32LE(0x02014b50);index.writeUInt16LE(20,4);index.writeUInt16LE(20,6);index.writeUInt16LE(0x800,8);index.writeUInt16LE(8,10);index.writeUInt16LE(33,14);
+  index.writeUInt32LE(crc,16);index.writeUInt32LE(compressed.length,20);index.writeUInt32LE(data.length,24);index.writeUInt16LE(name.length,28);index.writeUInt32LE(offset,42);
+  central.push(index,name);offset+=head.length+name.length+compressed.length;
+}
+const directory=Buffer.concat(central), end=Buffer.alloc(22);
+end.writeUInt32LE(0x06054b50);end.writeUInt16LE(files.length,8);end.writeUInt16LE(files.length,10);end.writeUInt32LE(directory.length,12);end.writeUInt32LE(offset,16);
+fs.writeFileSync(output,Buffer.concat([...local,directory,end]),{flag:'wx'});
+console.log(JSON.stringify({output,files:files.length}));
